@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>澳洲生活英语</title>
+<meta name="theme-color" content="#1554c0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="生活英语">
+<style>
+:root{--bg:#fff;--ink:#16191d;--sub:#565e6b;--blue:#1554c0;--blue2:#e9f0fd;--sun:#ffc533;--ok:#1b7a44;--okbg:#e2f4e9;--no:#b3261e;--nobg:#fbe7e5;--line:#d9dee7;--card:#f3f5f9}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--ink:#f2f4f7;--sub:#aab2be;--blue:#4f87f0;--blue2:#1b2840;--card:#1a2029;--line:#303846;--okbg:#163323;--nobg:#3b1917;--ok:#62d394;--no:#ff8f86}}
+*{box-sizing:border-box;min-width:0}
+html{font-size:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+h1{font-size:1.7rem;line-height:1.15;margin:.1em 0 .3em}
+h2{font-size:1.2rem;margin:1.6em 0 .6em}
+p{margin:.4em 0}
+.sub{color:var(--sub)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:10px 18px;border-radius:16px;border:0;font-size:1.05rem;font-weight:700;text-align:center}
+.btn svg{width:26px;height:26px;flex:none}
+.pri{background:var(--blue);color:#fff}
+.sunb{background:var(--sun);color:#221800}
+.ghost{background:var(--card);border:2px solid var(--line)}
+.btn:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.stack>*+*{margin-top:12px}
+.hero{background:var(--blue);color:#fff;padding:max(28px,env(safe-area-inset-top)) 0 30px}
+.hero .hi{font-size:1.1rem;opacity:.9;margin:0}
+.hero .plan{font-size:1.05rem;margin:.2em 0 1.1em}
+.week{display:flex;gap:8px;align-items:center;margin:20px 0 4px;flex-wrap:wrap}
+.week span{width:40px;text-align:center;font-size:.75rem;color:var(--sub)}
+.week i{display:block;width:32px;height:32px;margin:0 auto 2px;border-radius:50%;border:2px solid var(--line)}
+.week i.on{background:var(--ok);border-color:var(--ok)}
+.scs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sc{display:block;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.sc .pic{font-size:2.2rem;line-height:1}
+.sc b{display:block;font-size:1.1rem;margin-top:6px}
+.sc small{display:block;color:var(--sub);font-size:.8rem}
+.meter{height:10px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.badge{display:inline-block;background:var(--okbg);color:var(--ok);font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:20px;margin-top:6px}
+.tip{background:var(--blue2);border-radius:16px;padding:14px 16px;margin:18px 0}
+.tip .row2{display:flex;gap:10px;margin-top:10px}
+.tip .row2 .btn{min-height:48px;font-size:.9rem}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 0 10px}
+.top .back{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;flex:none}
+.prog{flex:1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue)}
+.top .n{font-size:.85rem;color:var(--sub);flex:none}
+.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:20px;margin-top:10px}
+.tag.h{background:#fff2cc;color:#7a5300}
+@media (prefers-color-scheme:dark){.tag.h{background:#3a2f10;color:#ffd666}}
+.bigpic{font-size:4.2rem;line-height:1.1;margin:14px 0 4px}
+.en{font-size:1.75rem;font-weight:800;line-height:1.2;margin:.2em 0;overflow-wrap:break-word}
+.zh{font-size:1.25rem;margin:.1em 0 .5em}
+.note{background:var(--card);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--sub);margin:10px 0}
+.opts{display:grid;gap:12px;margin:18px 0}
+.opt{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:1.1rem;text-align:left;padding:12px 16px}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{border-radius:16px;padding:14px 16px;margin:6px 0 14px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb .r{font-weight:800;font-size:1.1rem}
+.fb.ok .r{color:var(--ok)}.fb.no .r{color:var(--no)}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.rec .btn{font-size:.95rem;min-height:58px}
+.rec .recording{background:var(--no);color:#fff;border-color:var(--no)}
+@media (prefers-reduced-motion:no-preference){.recording{animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.7}}}
+.foot{padding:16px 0 28px}
+.list{display:grid;gap:10px;margin:14px 0 30px}
+.row{display:flex;gap:8px;align-items:stretch}
+.row .main{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;min-height:64px}
+.row .main .p{font-size:1.8rem;flex:none;width:2.2rem;text-align:center}
+.row .main b{display:block;font-size:1.05rem;line-height:1.3}
+.row .main small{display:block;color:var(--sub);font-size:.85rem}
+.row .main em{font-style:normal;font-size:.7rem;color:#7a5300;background:#fff2cc;border-radius:10px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.row .zoom{flex:none;width:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:.85rem;font-weight:700}
+.row.new .main{opacity:.75}
+#show{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:24px max(20px,env(safe-area-inset-left))}
+#show.on{display:flex}
+#show .huge{font-size:clamp(2.2rem,10vw,4rem);font-weight:800;line-height:1.15;overflow-wrap:break-word}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:14px;font-size:.9rem;max-width:90vw;z-index:30;display:none}
+.bub{max-width:88%;border-radius:18px;padding:10px 14px;margin:10px 0;border:0;text-align:left;display:block}
+.bub.them{background:var(--card);border:2px solid var(--line)}
+.bub.me{background:var(--blue);color:#fff;margin-left:auto}
+.bub b{display:block;font-size:1.15rem;line-height:1.3}
+.bub small{display:block;font-size:.85rem;opacity:.85}
+.bub .who{font-size:.75rem;opacity:.75;display:block}
+.bub.cur{outline:3px solid var(--sun)}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{flex:1;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;min-width:70px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+select,input[type=text],textarea{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;font-size:1rem}
+textarea{min-height:96px;font-size:.8rem}
+label{display:block;font-weight:700;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:.85rem}
+.cust{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.cust div{flex:1}
+.cust button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;flex:none}
+.danger{color:var(--no)}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p>正在打开……</p></div></div>
+<div id="show"></div>
+<div id="toast"></div>
+<script>
+{
+/* ============ 课程内容 ============
+   每一行：[编号, 类型, 图, 英文, 中文, 小提示, 朗读用文字(可省)]
+   类型 s = 我会说的话；h = 别人会对我说的话（重点是听懂） */
+const SCENES = [
+ {id:'basic', name:'救命句', pic:'🙋', desc:'听不懂、需要帮忙时最先用到的话。', items:[
+  ['b01','s','🙇',"Sorry, I don't understand.",'对不起，我听不懂。','听不懂时先说这句，对方通常会放慢或换个说法。'],
+  ['b02','s','🔁','Can you say that again, please?','请再说一遍好吗？',''],
+  ['b03','s','🐢','Slowly, please.','请说慢一点。','可以连起来说：Can you say that again, slowly, please?'],
+  ['b04','s','✍️','Can you write it down, please?','能帮我写下来吗？','写下来更容易看懂，也可以拍照回家查。'],
+  ['b05','s','🗣️','I speak a little English.','我会说一点英语。',''],
+  ['b06','s','🧑‍💼','I need a Mandarin interpreter, please.','我需要普通话翻译。','在澳洲看病、去政府部门办事，可以要求免费翻译服务（TIS 电话 131 450）。'],
+  ['b07','s','🙋','Excuse me.','打扰一下／借过。','问路、想引起别人注意、要从别人旁边过去时都用这句。'],
+  ['b08','s','🙏','Thank you very much.','非常感谢。','平时也常说简单的 Thanks!'],
+  ['b09','s','😔','Sorry.','对不起。','不小心碰到别人时说。'],
+  ['b10','s','👍','Yes, please.','好的，谢谢。','别人问你要不要什么东西，想要就说这句。'],
+  ['b11','s','✋','No, thank you.','不用了，谢谢。',''],
+  ['b12','s','🚻','Where is the toilet?','洗手间在哪里？','澳洲常说 toilet，商场里也会写 Restrooms。'],
+  ['b13','s','❓','How do you say this in English?','这个用英语怎么说？','边说边指着东西。'],
+  ['b14','s','🚑','Please call triple zero!','请打 000！','澳洲报警、叫救护车、火警都打 000，英语读作 triple zero。'],
+  ['b15','h','😊','No worries.','没关系／不客气。','澳洲人最常说的话之一。你说谢谢或对不起时，对方常这样回答。'],
+  ['b16','h','🤔','Pardon?','你说什么？（没听清）','对方没听清你的话，慢一点再说一遍就好。'],
+ ], talk:[
+  ['t','Hi, what can I do for you today?','你好，今天有什么可以帮你？'],
+  ['m',"Sorry, I don't understand. Slowly, please.",'对不起，我听不懂。请说慢一点。'],
+  ['t','What can I do for you?','有什么可以帮你？'],
+  ['m','I speak a little English. I need a Mandarin interpreter, please.','我会说一点英语。我需要普通话翻译。'],
+  ['t','No worries. One moment, please.','没问题，请稍等。'],
+  ['m','Thank you very much.','非常感谢。'],
+ ]},
+ {id:'hello', name:'打招呼', pic:'👋', desc:'和邻居、店员、路人寒暄。', items:[
+  ['h01','s','👋','Hello!','你好！',''],
+  ['h02','s','🌅','Good morning.','早上好。','中午以后说 Good afternoon。'],
+  ['h03','h','😀','How are you going?','你好吗？','澳洲特色问候，不是问你怎么去。回答：Good, thanks!'],
+  ['h04','h','🤠',"G'day!",'你好！（澳式）','澳洲口语的“你好”，回答 Hello 或 Hi 就行。'],
+  ['h05','s','🙂',"I'm good, thanks. And you?",'我很好，谢谢。你呢？',''],
+  ['h06','s','🤝','Nice to meet you.','很高兴认识你。',''],
+  ['h07','h','🌏','Where are you from?','你是哪里人？',''],
+  ['h08','s','🇨🇳',"I'm from China.",'我来自中国。',''],
+  ['h09','s','👨‍👩‍👧','I live in Sydney with my family.','我和家人住在悉尼。',''],
+  ['h10','s','📖',"I'm learning English.",'我在学英语。','说了这句，别人通常会说得慢一点。'],
+  ['h11','s','☀️',"Lovely day, isn't it?",'今天天气真好，是吧？','和邻居聊天的好开头，澳洲人很爱聊天气。'],
+  ['h12','h','🎉','Have a good one!','祝你愉快！','告别时常听到。回答 You too!'],
+  ['h13','s','↩️','You too!','你也是！',''],
+  ['h14','s','🌷','Have a nice day!','祝你今天愉快！',''],
+  ['h15','s','👋','See you later!','回头见！','也可以说 Bye!'],
+ ], talk:[
+  ['t',"G'day! How are you going?",'你好！最近好吗？'],
+  ['m',"I'm good, thanks. And you?",'我很好，谢谢。你呢？'],
+  ['t',"Not bad, thanks. Lovely day, isn't it?",'还不错，谢谢。今天天气真好，是吧？'],
+  ['m','Yes, lovely day.','是啊，天气真好。'],
+  ['t','Where are you from?','你是哪里人？'],
+  ['m',"I'm from China. I live in Sydney with my family.",'我来自中国。我和家人住在悉尼。'],
+  ['t','Nice to meet you!','很高兴认识你！'],
+  ['m','Nice to meet you. Have a nice day!','很高兴认识你。祝你今天愉快！'],
+  ['t','You too. See you!','你也是，再见！'],
+  ['m','See you later!','回头见！'],
+ ]},
+ {id:'shop', name:'超市购物', pic:'🛒', desc:'在 Woolworths、Coles、Aldi 找东西和结账。', items:[
+  ['s01','s','🛒','trolley','购物推车','澳洲叫 trolley，不叫 cart。'],
+  ['s02','s','🧺','basket','购物篮',''],
+  ['s03','s','🥛','Where is the milk?','牛奶在哪里？','把 milk 换成别的东西，就能问任何商品。'],
+  ['s04','s','🍚','Where can I find rice?','在哪里能找到大米？',''],
+  ['s05','h','🔢',"It's in aisle five.",'在 5 号通道。','aisle 是货架之间的通道，s 不发音。'],
+  ['s06','s','🥚','Do you have any eggs?','有鸡蛋吗？',''],
+  ['s07','s','🫑','capsicum','彩椒','澳洲叫 capsicum。'],
+  ['s08','s','🍈','rockmelon','哈密瓜／网纹瓜','澳洲叫 rockmelon。'],
+  ['s09','s','⚖️','Half a kilo, please.','请给我半公斤。','在熟食柜台、肉柜台买东西时用。'],
+  ['s10','s','🏷️','How much is this?','这个多少钱？',''],
+  ['s11','s','🔖','Is this on special?','这个在打折吗？','澳洲超市的打折叫 special，常用黄色或红色价签。'],
+  ['s12','h','💛','Have you got an Everyday Rewards card?','你有 Woolworths 会员卡吗？','在 Coles 会问 Flybuys。没有就说 No, thank you.'],
+  ['s13','h','🛍️','Do you need a bag?','你需要袋子吗？','超市的袋子要另外付钱。'],
+  ['s14','s','🙅',"I don't need a bag, thanks.",'我不需要袋子，谢谢。',''],
+  ['s15','h','💵',"That's twelve fifty.",'一共 12 块 5。','价格常这样读：$12.50 读作 twelve fifty。'],
+  ['s16','h','💳',"Just tap when you're ready.",'准备好了就刷卡。','把银行卡或手机贴在刷卡机上。'],
+  ['s17','s','💳',"I'll pay by card.",'我用卡付。','付现金说 I\'ll pay cash.'],
+  ['s18','h','🧾','Would you like your receipt?','你要收据吗？',''],
+  ['s19','s','🧾','Can I have the receipt, please?','请给我收据。','退换货需要收据。'],
+  ['s20','s','↩️',"I'd like to return this.",'我想退这个。',''],
+  ['s21','h','➕','Anything else?','还要别的吗？',"不要了就说 That's all, thanks."],
+  ['s22','s','✅',"That's all, thanks.",'就这些，谢谢。',''],
+ ], talk:[
+  ['t','Hi, how are you going?','你好，最近好吗？'],
+  ['m',"I'm good, thanks. And you?",'我很好，谢谢。你呢？'],
+  ['t','Good, thanks. Have you got an Everyday Rewards card?','挺好的，谢谢。你有会员卡吗？'],
+  ['m','No, thank you.','没有，谢谢。'],
+  ['t','Do you need a bag?','你需要袋子吗？'],
+  ['m',"I don't need a bag, thanks.",'我不需要袋子，谢谢。'],
+  ['t',"That's twelve fifty. Just tap when you're ready.",'一共 12 块 5。准备好了就刷卡。'],
+  ['m','Thank you.','谢谢。'],
+  ['t','Would you like your receipt?','你要收据吗？'],
+  ['m','Yes, please.','好的，谢谢。'],
+  ['t','Have a good one!','祝你愉快！'],
+  ['m','You too!','你也是！'],
+ ]},
+ {id:'go', name:'问路坐车', pic:'🚉', desc:'在悉尼问路、坐火车和公交。', items:[
+  ['g01','s','🚉','Excuse me, where is the train station?','请问火车站在哪里？',''],
+  ['g02','s','🚏','Where is the bus stop?','公交车站在哪里？',''],
+  ['g03','s','🗺️','How do I get to Town Hall?','去 Town Hall 怎么走？','把 Town Hall 换成要去的地方。Town Hall 是悉尼市中心的大站。'],
+  ['g04','s','📏','Is it far?','远吗？',''],
+  ['g05','h','⬆️','Go straight ahead.','一直往前走。',''],
+  ['g06','h','⬅️','Turn left.','左转。',''],
+  ['g07','h','➡️','Turn right.','右转。',''],
+  ['g08','h','👈',"It's on your left.",'在你左边。','右边是 on your right。'],
+  ['g09','h','↪️',"It's just around the corner.",'就在拐角那边。','意思是很近了。'],
+  ['g10','h','🚦','Cross at the lights.','在红绿灯那里过马路。','澳洲说 the lights 就是红绿灯。'],
+  ['g11','h','🚶',"It's about five minutes' walk.",'走路大约五分钟。',''],
+  ['g12','s','💳','Opal card','Opal 卡（悉尼交通卡）','也可以直接用银行卡或手机刷。符合条件的长者可以办 Gold Opal 优惠卡。'],
+  ['g13','s','📲','Where do I tap on?','在哪里刷卡上车？',''],
+  ['g14','h','📲',"Don't forget to tap off.",'别忘了下车刷卡。','在悉尼坐车，上车刷卡叫 tap on，下车也要刷，叫 tap off，否则会多扣钱。'],
+  ['g15','s','🚌','Does this bus go to the city?','这辆车去市中心吗？','悉尼人说 the city 就是市中心。'],
+  ['g16','s','🔢','Which platform for Parramatta?','去 Parramatta 在几号站台？',''],
+  ['g17','h','2️⃣','Platform two.','2 号站台。',''],
+  ['g18','s','🛑','Can you tell me when to get off?','到站时能告诉我吗？',''],
+  ['g19','s','😟',"I'm lost.",'我迷路了。',''],
+  ['g20','s','📍','Can you show me on the map?','能在地图上指给我看吗？','把手机地图给对方看。'],
+ ], talk:[
+  ['m','Excuse me, where is the train station?','请问火车站在哪里？'],
+  ['t',"Go straight ahead, then turn left. It's on your left.",'一直往前走，然后左转。就在你左边。'],
+  ['m','Is it far?','远吗？'],
+  ['t',"No, it's about five minutes' walk.",'不远，走路大约五分钟。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ['t','No worries.','不客气。'],
+ ]},
+ {id:'me', name:'我的信息', pic:'🏠', desc:'名字、住址、电话等，由家人帮忙添加。', items:[], talk:null},
+];
+const ORDER = ['basic','me','hello','shop','go'];   // 学新句子的顺序
+const GAP = [1,2,4,7,15,30,60,120];                // 记忆曲线：第 n 级之后隔几天复习
+const MAX_REVIEW = 20;                              // 每天复习上限，避免几天没学后积压太多
+const TEMPLATES = [
+ ['My name is ','我叫……'],
+ ['I live at ','我住在……（写完整地址）'],
+ ['My phone number is ','我的电话号码是……'],
+ ['Please call my family. The number is ','请联系我的家人，电话是……'],
+ ['My doctor is Dr ','我的医生是……医生'],
+ ["I'm allergic to ",'我对……过敏'],
+];
+
+/* ============ 存储 ============ */
+const KEY = 'aule.v1';
+const def = () => ({p:{}, days:[], perDay:5, rate:0.85, voice:'', custom:[], newDay:'', newN:0, tipOff:false});
+let st = def();
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.p) st = Object.assign(def(), s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+/* ============ 小工具 ============ */
+const pad = n => String(n).padStart(2,'0');
+const ds = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const td = () => ds(new Date());
+const addDays = (s,n) => { const [y,m,d] = s.split('-').map(Number); return ds(new Date(y,m-1,d+n)); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const SC = id => SCENES.find(s => s.id === id);
+const app = document.getElementById('app');
+const IC = {
+ play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+ slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 17h12a5 5 0 0 0-10 0"/><circle cx="18.5" cy="12.5" r="2"/><path d="M8 17v2M14 17v2"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+};
+let toastT;
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 3200); };
+
+let ALL = [], BY = {};
+function rebuild() {
+ SC('me').items = st.custom.map(c => [c.id, c.kind, '🏠', c.en, c.zh, '']);
+ ALL = []; for (const sid of ORDER) for (const r of SC(sid).items) ALL.push({id:r[0], scene:sid, kind:r[1], pic:r[2], en:r[3], zh:r[4], note:r[5]||'', tts:r[6]||r[3]});
+ BY = Object.fromEntries(ALL.map(x => [x.id, x]));
+}
+rebuild();
+
+/* ============ 发音（手机自带朗读，优先澳洲口音） ============ */
+let voices = [];
+const norm = l => (l||'').replace('_','-').toLowerCase();
+function loadVoices() { try { voices = speechSynthesis.getVoices().filter(v => norm(v.lang).startsWith('en')); } catch (e) {} }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice() {
+ if (st.voice) { const v = voices.find(v => v.voiceURI === st.voice); if (v) return v; }
+ return voices.find(v => norm(v.lang) === 'en-au') || voices.find(v => norm(v.lang) === 'en-gb') || voices[0];
+}
+let curText = '';
+function speak(text, slow) {
+ if (!('speechSynthesis' in window)) { toast('这个浏览器不能朗读，请用 Chrome 打开'); return; }
+ speechSynthesis.cancel();
+ setTimeout(() => {
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-AU';
+  u.rate = slow ? 0.6 : st.rate;
+  speechSynthesis.speak(u);
+ }, 60);
+}
+
+/* ============ 录音跟读（录自己 → 听自己 → 再听原音） ============ */
+let mr = null, myURL = null, recTimer, quiet = false;
+const au = new Audio();
+const recHTML = () => `<div class="rec"><button class="btn ghost" id="recBtn" data-act="rec">${IC.mic}<span>录音跟读</span></button><button class="btn ghost" id="cmpBtn" data-act="cmp" ${myURL?'':'disabled'}>${IC.play}<span>对比原音</span></button></div>`;
+function updRec(s) {
+ const b = document.getElementById('recBtn'), c = document.getElementById('cmpBtn'); if (!b) return;
+ if (s === 'rec') { b.classList.add('recording'); b.innerHTML = IC.stop + '<span>说完了，点这里</span>'; }
+ else { b.classList.remove('recording'); b.innerHTML = IC.mic + '<span>' + (myURL ? '再录一次' : '录音跟读') + '</span>'; }
+ if (c) c.disabled = !myURL;
+}
+async function toggleRec() {
+ if (mr && mr.state === 'recording') { mr.stop(); return; }
+ if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('这个浏览器不能录音，请用 Chrome 打开'); return; }
+ let s;
+ try { s = await navigator.mediaDevices.getUserMedia({audio:true}); }
+ catch (e) { toast('没有麦克风权限：请在浏览器设置里允许本网站使用麦克风'); return; }
+ speechSynthesis.cancel(); au.pause();
+ const chunks = []; quiet = false;
+ mr = new MediaRecorder(s);
+ mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+ mr.onstop = () => {
+  s.getTracks().forEach(t => t.stop()); clearTimeout(recTimer);
+  if (quiet) return;
+  if (myURL) URL.revokeObjectURL(myURL);
+  myURL = URL.createObjectURL(new Blob(chunks, {type: mr.mimeType || 'audio/webm'}));
+  updRec('done'); compare();
+ };
+ mr.start(); updRec('rec');
+ recTimer = setTimeout(() => mr && mr.state === 'recording' && mr.stop(), 10000);
+}
+function compare() {
+ if (!myURL) return;
+ speechSynthesis.cancel(); au.src = myURL;
+ au.onended = () => setTimeout(() => speak(curText), 400);
+ au.play().catch(() => {});
+}
+function clearRec() {
+ if (mr && mr.state === 'recording') { quiet = true; mr.stop(); }
+ au.pause(); au.onended = null;
+ if (myURL) { URL.revokeObjectURL(myURL); myURL = null; }
+}
+function stopAll() { clearRec(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+const playHTML = () => `<div class="two"><button class="btn pri" data-act="p">${IC.play}<span>听</span></button><button class="btn ghost" data-act="ps">${IC.slow}<span>慢速听</span></button></div>`;
+
+/* ============ 记忆曲线 ============ */
+function markDay() { const t = td(); if (!st.days.includes(t)) { st.days.push(t); st.days = st.days.slice(-90); } }
+function counts() {
+ const t = td();
+ const due = ALL.filter(x => st.p[x.id] && st.p[x.id].due <= t).length;
+ const left = Math.max(0, st.perDay - (st.newDay === t ? st.newN : 0));
+ return {due: Math.min(MAX_REVIEW, due), fresh: Math.min(left, ALL.filter(x => !st.p[x.id]).length)};
+}
+// 先掌握“听懂/认得”（选择题），到第 3 级后，自己会说的句子改为“看中文说英文”
+const cardType = x => (x.kind === 'h' || st.p[x.id].box < 3) ? 'choice' : 'speak';
+
+let ses = null;
+function buildSession(practice) {
+ const t = td();
+ if (practice) {
+  const pool = shuffle(ALL.filter(x => st.p[x.id])).slice(0, 8);
+  ses = {q: pool.map(x => ({t:'choice', id:x.id})), i:0, practice:true, st:{rev:0, fresh:0, ok:0, n:0}, lastScene:null};
+  return;
+ }
+ const due = ALL.filter(x => st.p[x.id] && st.p[x.id].due <= t).sort((a,b) => st.p[a.id].due < st.p[b.id].due ? -1 : 1).slice(0, MAX_REVIEW);
+ const fresh = ALL.filter(x => !st.p[x.id]).slice(0, counts().fresh);
+ ses = {q: [...shuffle(due).map(x => ({t:cardType(x), id:x.id})),
+            ...fresh.map(x => ({t:'learn', id:x.id})),
+            ...shuffle(fresh).map(x => ({t:'choice', id:x.id, isNew:true}))],
+        i:0, practice:false, st:{rev:due.length, fresh:fresh.length, ok:0, n:0}, lastScene: fresh.length ? fresh[fresh.length-1].scene : (due[0]?.scene || null)};
+}
+function grade(c, x, ok) {
+ ses.st.n++; if (ok) ses.st.ok++;
+ if (!ok && !c.again) ses.q.push({t:'choice', id:x.id, again:true});   // 答错的放到最后再练一次
+ if (ses.practice || c.again) return;
+ const p = st.p[x.id];
+ if (!c.isNew) {
+  if (ok) p.box = Math.min(GAP.length, p.box + 1);
+  else { p.box = Math.max(1, p.box - 2); p.lapse = (p.lapse||0) + 1; }
+  p.due = addDays(td(), ok ? GAP[p.box-1] : 1);
+ }
+ markDay(); save();
+}
+
+/* ============ 首页 ============ */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if ((location.hash.slice(1)||'home') === 'home') home(); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function home() {
+ const h = new Date().getHours();
+ const hi = h < 11 ? '早上好！' : h < 13 ? '中午好！' : h < 18 ? '下午好！' : '晚上好！';
+ const c = counts(); const mins = Math.max(3, Math.round(c.due*0.4 + c.fresh*1.5));
+ const t = td(); const wk = [...Array(7)].map((_,i) => addDays(t, i-6));
+ const studied = wk.filter(d => st.days.includes(d)).length;
+ const wd = ['日','一','二','三','四','五','六'];
+ const plan = (c.due || c.fresh)
+  ? `<p class="plan">今天：复习 ${c.due} 句，新学 ${c.fresh} 句，大约 ${mins} 分钟</p><button class="btn sunb" data-act="start">开始今天的学习</button>`
+  : `<p class="plan">今天的任务都完成了，真棒！想多练可以再来一轮。</p><button class="btn sunb" data-act="practice" ${Object.keys(st.p).length?'':'disabled'}>再练一练</button>`;
+ const noVoice = ('speechSynthesis' in window) && voices.length === 0;
+ app.innerHTML = `
+ <header class="hero"><div class="wrap"><p class="hi">${hi}</p><h1>澳洲生活英语</h1>${plan}</div></header>
+ <main class="wrap">
+  <div class="week">${wk.map(d => { const [y,m,dd] = d.split('-').map(Number); return `<span><i class="${st.days.includes(d)?'on':''}"></i>${d===t?'今天':'周'+wd[new Date(y,m-1,dd).getDay()]}</span>`; }).join('')}</div>
+  <p class="sub">${studied ? `这周学了 ${studied} 天，继续保持！` : '每天学一点点就好。'}</p>
+  ${noVoice ? `<div class="tip">还没找到英语发音。如果点“听”没有声音，请在手机 <b>设置 → 文字转语音</b> 里安装英语（澳大利亚）语音。</div>` : ''}
+  ${!standalone() && !st.tipOff ? `<div class="tip"><b>把它放到手机桌面</b><p>以后点桌面图标就能打开，不用找网址，没网也能用。</p>
+   <div class="row2">${installEvt ? `<button class="btn pri" data-act="install">放到桌面</button>` : `<p class="sub">在浏览器右上角菜单里选“添加到主屏幕”。</p>`}<button class="btn ghost" data-act="tipoff">知道了</button></div></div>` : ''}
+  <h2>生活场景</h2>
+  <div class="scs">${SCENES.map(s => {
+   const n = s.items.length, got = s.items.filter(r => st.p[r[0]]).length;
+   const done = n && s.items.every(r => st.p[r[0]] && st.p[r[0]].box >= 4);
+   return `<button class="sc" data-act="go" data-arg="scene-${s.id}"><span class="pic">${s.pic}</span><b>${s.name}</b>
+    <small>${n ? `学过 ${got} / ${n} 句` : '请家人帮忙添加'}</small><div class="meter"><i style="width:${n?Math.round(got/n*100):0}%"></i></div>
+    ${done ? '<span class="badge">✓ 能应对了</span>' : ''}</button>`; }).join('')}</div>
+  <div class="foot"><button class="btn ghost" data-act="go" data-arg="settings">设置 · 家人专区</button></div>
+ </main>`;
+}
+
+/* ============ 学习卡片 ============ */
+const top = (label) => `<div class="top"><button class="back" data-act="quit">${label}</button><div class="prog"><i style="width:${Math.round(ses.i/ses.q.length*100)}%"></i></div><span class="n">${ses.i+1} / ${ses.q.length}</span></div>`;
+function card() {
+ const c = ses.q[ses.i];
+ if (!c) return done();
+ const x = BY[c.id]; if (!x) { ses.i++; return card(); }
+ curText = x.tts;
+ const tag = x.kind === 'h' ? '<span class="tag h">别人会这样说</span>' : '<span class="tag">我可以这样说</span>';
+ let body = '';
+ if (c.t === 'learn') {
+  if (!st.p[x.id]) {
+   st.p[x.id] = {box:1, due:addDays(td(),1), add:td()};
+   if (st.newDay !== td()) { st.newDay = td(); st.newN = 0; }
+   st.newN++; markDay(); save();
+  }
+  body = `<span class="tag">新句子</span> ${tag}
+   <div class="bigpic">${x.pic}</div><p class="en">${esc(x.en)}</p><p class="zh">${esc(x.zh)}</p>
+   ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+   ${playHTML()}
+   <p class="sub">听几遍，再录下自己的声音，和原音比一比。</p>${recHTML()}
+   <button class="btn sunb" data-act="next">记住了，下一个</button>`;
+  setTimeout(() => speak(x.tts), 350);
+ } else if (c.t === 'choice') {
+  if (!c.opts) c.opts = makeOpts(x);
+  body = `<span class="tag">${c.again ? '再试一次' : '听一听'}</span>
+   <p class="zh" style="margin-top:14px">听录音，选出它的意思：</p>
+   ${playHTML()}
+   <div class="opts">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}">${esc(BY[id].zh)}</button>`).join('')}</div>
+   <div id="fb"></div>`;
+  setTimeout(() => speak(x.tts), 350);
+ } else {
+  body = `<span class="tag">试着说</span>
+   <div class="bigpic">${x.pic}</div><p class="zh" style="font-size:1.5rem;font-weight:700">${esc(x.zh)}</p>
+   ${c.shown ? `<p class="en">${esc(x.en)}</p>${playHTML()}${recHTML()}
+     <p class="sub">刚才你说对了吗？</p>
+     <div class="two"><button class="btn pri" data-act="said" data-arg="1">说对了</button><button class="btn ghost" data-act="said" data-arg="0">还不太会</button></div>`
+   : `<p class="sub">用英语怎么说？先自己大声说一说，再看答案。</p><button class="btn sunb" data-act="reveal">看答案</button>`}`;
+  if (c.shown) setTimeout(() => speak(x.tts), 300);
+ }
+ app.innerHTML = `<main class="wrap">${top('结束')}${body}<div class="foot"></div></main>`;
+}
+function makeOpts(x) {
+ const out = [x];
+ for (const y of [...shuffle(ALL.filter(y => y.scene === x.scene && y.id !== x.id)), ...shuffle(ALL.filter(y => y.scene !== x.scene))]) {
+  if (out.length >= 4) break;
+  if (!out.some(o => o.zh === y.zh)) out.push(y);
+ }
+ return shuffle(out).map(o => o.id);
+}
+function choose(i) {
+ const c = ses.q[ses.i], x = BY[c.id];
+ if (c.answered) return; c.answered = true;
+ const ok = c.opts[i] === x.id;
+ document.querySelectorAll('.opt').forEach((b,j) => { b.disabled = true; if (c.opts[j] === x.id) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
+ grade(c, x, ok);
+ document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'no'}"><p class="r">${ok ? '对了！' : '没关系，记一下正确答案：'}</p><p class="en" style="font-size:1.4rem">${esc(x.en)}</p><p>${esc(x.zh)}</p>${x.note?`<p class="sub" style="font-size:.85rem">${esc(x.note)}</p>`:''}</div>
+  <button class="btn sunb" data-act="next">继续</button>`;
+ speak(x.tts);
+ document.getElementById('fb').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function done() {
+ const s = ses.st, sc = ses.lastScene && SC(ses.lastScene);
+ markDay(); save();
+ app.innerHTML = `<main class="wrap center" style="padding-top:48px">
+  <div class="bigpic">🎉</div><h1>今天完成了！</h1>
+  <p class="zh">${ses.practice ? `练习了 ${s.n} 题，答对 ${s.ok} 题。` : `复习了 ${s.rev} 句，新学了 ${s.fresh} 句。`}</p>
+  <p class="sub">答错的句子明天会再出现，不用担心。</p>
+  <div class="stack" style="margin-top:28px">
+   ${sc && sc.talk ? `<button class="btn pri" data-act="go" data-arg="talk-${sc.id}">练习对话：${sc.name}</button>` : ''}
+   <button class="btn ghost" data-act="quit">回到首页</button></div></main>`;
+}
+
+/* ============ 场景页 / 小抄 ============ */
+function scene(sid) {
+ const s = SC(sid); if (!s) return home();
+ const got = s.items.filter(r => st.p[r[0]]).length;
+ app.innerHTML = `<main class="wrap">
+  <div class="top"><button class="back" data-act="go" data-arg="home">返回</button></div>
+  <h1>${s.pic} ${s.name}</h1><p class="sub">${s.desc}</p>
+  ${s.items.length ? `<p class="sub">学过 ${got} / ${s.items.length} 句。点句子可以听，点“放大”可以给别人看。出门前在这里过一遍就好。</p>` : ''}
+  ${s.talk ? `<div class="stack" style="margin:16px 0"><button class="btn pri" data-act="go" data-arg="talk-${s.id}">情景对话练习</button></div>` : ''}
+  ${!s.items.length ? `<div class="tip">这里放妈妈自己的名字、住址、电话、医生名字等。请家人在“设置 · 家人专区”里添加。</div><button class="btn ghost" data-act="go" data-arg="settings">去添加</button>` : ''}
+  <div class="list">${s.items.map(r => `<div class="row ${st.p[r[0]]?'':'new'}"><button class="main" data-act="say" data-arg="${esc(r[0])}"><span class="p">${r[2]}</span><span><b>${esc(r[3])}</b><small>${esc(r[4])}${r[1]==='h'?'<em>别人说</em>':''}</small></span></button><button class="zoom" data-act="show" data-arg="${esc(r[0])}">放大</button></div>`).join('')}</div>
+ </main>`;
+}
+function show(id) {
+ const x = BY[id]; if (!x) return; curText = x.tts;
+ const el = document.getElementById('show');
+ el.innerHTML = `<p class="huge">${esc(x.en)}</p><p class="zh sub">${esc(x.zh)}</p>
+  <div class="two">${`<button class="btn pri" data-act="p">${IC.play}<span>播放</span></button><button class="btn ghost" data-act="ps">${IC.slow}<span>慢速</span></button>`}</div>
+  <button class="btn ghost" data-act="hide">关闭</button>`;
+ el.classList.add('on'); speak(x.tts);
+}
+
+/* ============ 情景对话 ============ */
+let dlg = null;
+function talk() {
+ const s = SC(dlg.sid), L = s.talk;
+ const bub = (l,i,cur) => {
+  const me = l[0] === 'm', hidden = cur && me && !dlg.shown;
+  return `<button class="bub ${me?'me':'them'} ${cur?'cur':''}" data-act="line" data-arg="${i}" ${hidden?'disabled':''}><span class="who">${me?'你':'对方'}</span>${hidden ? `<b>你说：${esc(l[2])}</b><small>先试着用英语说出来</small>` : `<b>${esc(l[1])}</b><small>${esc(l[2])}</small>`}</button>`;
+ };
+ const end = dlg.i >= L.length, cur = L[dlg.i];
+ let ctl = '';
+ if (end) ctl = `<p class="zh center">对话完成！</p><div class="two"><button class="btn pri" data-act="again">再来一次</button><button class="btn ghost" data-act="go" data-arg="scene-${s.id}">返回</button></div>`;
+ else if (cur[0] === 'm' && !dlg.shown) ctl = `<button class="btn sunb" data-act="dshow">看英文</button>`;
+ else ctl = `${cur[0]==='m' ? recHTML() : ''}<div class="two"><button class="btn ghost" data-act="p">${IC.play}<span>再听</span></button><button class="btn sunb" data-act="dnext">下一句</button></div>`;
+ app.innerHTML = `<main class="wrap">
+  <div class="top"><button class="back" data-act="go" data-arg="scene-${s.id}">返回</button><span class="n">情景对话 · ${s.name}</span></div>
+  <p class="sub">手机扮演对方，你扮演自己。轮到你时，先自己说，再看英文。</p>
+  ${L.slice(0, Math.min(dlg.i+1, L.length)).map((l,i) => bub(l, i, i === dlg.i)).join('')}
+  <div style="margin-top:14px">${ctl}</div><div class="foot"></div></main>`;
+ if (!end) {
+  curText = cur[1];
+  if (cur[0] === 't' || dlg.shown) setTimeout(() => speak(cur[1]), 350);
+  document.querySelector('.bub.cur')?.scrollIntoView({behavior:'smooth', block:'center'});
+ }
+}
+
+/* ============ 设置 · 家人专区 ============ */
+let resetArm = false;
+function settings() {
+ loadVoices();
+ app.innerHTML = `<main class="wrap">
+  <div class="top"><button class="back" data-act="go" data-arg="home">返回</button></div>
+  <h1>设置</h1>
+  <label>每天学几句新的</label>
+  <div class="seg">${[3,5,8].map(n => `<button class="${st.perDay===n?'on':''}" data-act="perday" data-arg="${n}">${n} 句</button>`).join('')}</div>
+  <label>说话速度</label>
+  <div class="seg">${[[0.95,'正常'],[0.85,'稍慢'],[0.75,'慢']].map(([r,l]) => `<button class="${st.rate===r?'on':''}" data-act="rate" data-arg="${r}">${l}</button>`).join('')}</div>
+  <label for="voice">发音声音</label>
+  <select id="voice"><option value="">自动（优先澳洲口音）</option>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${st.voice===v.voiceURI?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select>
+  ${voices.length ? '' : '<p class="sub">没有找到英语语音。请在手机 设置 → 文字转语音 里安装 Google 语音的英语（澳大利亚）。</p>'}
+  <div style="margin-top:12px"><button class="btn ghost" data-act="test">${IC.play}<span>试听</span></button></div>
+
+  <h2>家人专区：添加“我的信息”</h2>
+  <p class="sub">把妈妈的名字、住址、电话、医生名字、过敏等写成英文句子，会出现在“我的信息”里，并优先安排学习。点下面的模板开始：</p>
+  <div class="chips">${TEMPLATES.map((t,i) => `<button data-act="tpl" data-arg="${i}">${esc(t[1])}</button>`).join('')}</div>
+  <label for="cEn">英文</label><input type="text" id="cEn" autocomplete="off" placeholder="例如：I live at 12 Smith Street, Epping.">
+  <label for="cZh">中文意思</label><input type="text" id="cZh" autocomplete="off">
+  <label for="cKind">类型</label><select id="cKind"><option value="s">我会说的话</option><option value="h">别人会对我说的话</option></select>
+  <div style="margin-top:12px"><button class="btn pri" data-act="addc">添加</button></div>
+  <div style="margin-top:10px">${st.custom.map(c => `<div class="cust"><div><b>${esc(c.en)}</b><br><span class="sub">${esc(c.zh)}</span></div><button data-act="delc" data-arg="${esc(c.id)}">删除</button></div>`).join('') || '<p class="sub">还没有添加。</p>'}</div>
+
+  <h2>备份学习记录</h2>
+  <p class="sub">换手机时：在旧手机点“复制备份码”，发到新手机，粘贴到下面的框里，再点“恢复”。</p>
+  <div class="two"><button class="btn ghost" data-act="export">复制备份码</button><button class="btn ghost" data-act="import">恢复</button></div>
+  <textarea id="bk" placeholder="把备份码粘贴到这里"></textarea>
+
+  <h2>学习方法</h2>
+  <p class="sub">每天先复习，再学 ${st.perDay} 句新的。答对的句子，会隔 1、2、4、7、15、30 天……越来越久才再出现；答错的明天再练。每天复习最多 ${MAX_REVIEW} 句，几天没学也不会积压太多。“别人会这样说”的句子练听懂；“我可以这样说”的句子先练听懂，熟了以后练看中文说英文。</p>
+  <div style="margin:24px 0 40px"><button class="btn ghost danger" data-act="reset">${resetArm ? '确定清空？再点一次' : '清空学习记录'}</button></div>
+ </main>`;
+ document.getElementById('voice').onchange = e => { st.voice = e.target.value; save(); speak("G'day! How are you going?"); };
+}
+
+/* ============ 页面切换 ============ */
+function route() {
+ stopAll(); document.getElementById('show').classList.remove('on');
+ const h = location.hash.slice(1) || 'home';
+ if (h === 'learn') ses ? card() : home();
+ else if (h.startsWith('scene-')) scene(h.slice(6));
+ else if (h.startsWith('talk-') && SC(h.slice(5))?.talk) { dlg = {sid:h.slice(5), i:0, shown:false}; talk(); }
+ else if (h === 'settings') { resetArm = false; settings(); }
+ else home();
+ scrollTo(0,0);
+}
+const go = h => { if (location.hash === '#'+h) route(); else location.hash = h; };
+addEventListener('hashchange', route);
+
+const ACT = {
+ go: a => go(a),
+ start: () => { buildSession(false); go('learn'); },
+ practice: () => { buildSession(true); go('learn'); },
+ quit: () => { ses = null; go('home'); },
+ next: () => { clearRec(); ses.i++; card(); scrollTo(0,0); },
+ choose: a => choose(+a),
+ reveal: () => { ses.q[ses.i].shown = true; card(); },
+ said: a => { const c = ses.q[ses.i]; grade(c, BY[c.id], a === '1'); clearRec(); ses.i++; card(); scrollTo(0,0); },
+ p: () => speak(curText),
+ ps: () => speak(curText, true),
+ rec: () => toggleRec(),
+ cmp: () => compare(),
+ say: a => { if (BY[a]) speak(BY[a].tts); },
+ show: a => show(a),
+ hide: () => { speechSynthesis.cancel(); document.getElementById('show').classList.remove('on'); },
+ line: a => { const l = SC(dlg.sid).talk[+a]; if (l) speak(l[1]); },
+ dshow: () => { dlg.shown = true; talk(); },
+ dnext: () => { clearRec(); dlg.i++; dlg.shown = false; talk(); },
+ again: () => { dlg.i = 0; dlg.shown = false; talk(); scrollTo(0,0); },
+ install: async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; home(); },
+ tipoff: () => { st.tipOff = true; save(); home(); },
+ perday: a => { st.perDay = +a; save(); settings(); },
+ rate: a => { st.rate = +a; save(); settings(); speak("How are you going?"); },
+ test: () => speak("G'day! How are you going? Do you need a bag?"),
+ tpl: a => { const t = TEMPLATES[+a]; const e = document.getElementById('cEn'); e.value = t[0]; document.getElementById('cZh').value = t[1]; e.focus(); },
+ addc: () => {
+  const en = document.getElementById('cEn').value.trim(), zh = document.getElementById('cZh').value.trim();
+  if (!en || !zh) return toast('英文和中文都要填');
+  if (TEMPLATES.some(t => en === t[0].trim())) return toast('英文句子还没写完，请把具体内容写上');
+  if (zh.includes('……')) return toast('请把中文里的“……”换成具体内容');
+  st.custom.push({id:'c' + Date.now().toString(36), kind:document.getElementById('cKind').value, en, zh});
+  save(); rebuild(); settings(); toast('已添加，会安排在接下来的新句子里');
+ },
+ delc: a => { st.custom = st.custom.filter(c => c.id !== a); delete st.p[a]; save(); rebuild(); settings(); },
+ export: async () => {
+  const code = JSON.stringify(st); document.getElementById('bk').value = code;
+  try { await navigator.clipboard.writeText(code); toast('备份码已复制，可以粘贴到微信发给自己'); } catch (e) { toast('请长按下面的框，全选后复制'); }
+ },
+ import: () => {
+  try { const s = JSON.parse(document.getElementById('bk').value); if (!s || !s.p) throw 0; st = Object.assign(def(), s); save(); rebuild(); toast('已恢复学习记录'); go('home'); }
+  catch (e) { toast('备份码不对，请重新复制'); }
+ },
+ reset: () => {
+  if (!resetArm) { resetArm = true; settings(); return; }
+  const keep = {custom:st.custom, voice:st.voice, rate:st.rate, perDay:st.perDay, tipOff:st.tipOff};
+  st = Object.assign(def(), keep); save(); resetArm = false; toast('学习记录已清空'); go('home');
+ },
+};
+document.addEventListener('click', e => {
+ const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+ const f = ACT[b.dataset.act]; if (f) f(b.dataset.arg, b);
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+navigator.storage?.persist?.().catch(() => {});
+route();
+setTimeout(() => { if ((location.hash.slice(1)||'home') === 'home') home(); }, 800);  // 语音列表加载后刷新提示
+}
+</script>
+</body>
+</html>
