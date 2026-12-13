@@ -83,7 +83,7 @@ p{margin:.4em 0}
 .row .main em{font-style:normal;font-size:.7rem;color:#7a5300;background:#fff2cc;border-radius:10px;padding:1px 8px;margin-left:4px;white-space:nowrap}
 .row .zoom{flex:none;width:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:.85rem;font-weight:700}
 .row.new .main{opacity:.75}
-#show{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:24px max(20px,env(safe-area-inset-left))}
+#show{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;justify-content:safe center;padding:24px max(20px,env(safe-area-inset-left))}
 #show.on{display:flex}
 #show .huge{font-size:clamp(2.2rem,10vw,4rem);font-weight:800;line-height:1.15;overflow-wrap:break-word}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:14px;font-size:.9rem;max-width:90vw;z-index:30;display:none}
@@ -107,13 +107,22 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .cust button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;flex:none}
 .danger{color:var(--no)}
 .center{text-align:center}
-.wpic,.pics .opt,.tile span{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--card)}
+.wpic .ph{width:min(260px,70vw);margin:0 auto 0 0}
+.wpic.big .ph{width:min(340px,80vw);margin:0 auto}
+#show{overflow-y:auto}
+.pics .opt .ph{border-radius:10px}
+.fbpic{margin:4px 0}.fbpic .ph{width:110px}.fbpic .emo{font-size:2.6rem}
+.tile .ph{width:100%;border-radius:10px;margin-bottom:4px}
+.credits p{font-size:.75rem;color:var(--sub);margin:6px 0;overflow-wrap:anywhere}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wpic,.pics .opt,.tile .emo{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 .wpic{font-size:5.5rem;line-height:1.1;margin:14px 0 4px}
 .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:18px 0}
-.pics .opt{font-size:3.6rem;min-height:120px;text-align:center;padding:8px}
+.pics .opt{font-size:3.6rem;min-height:120px;text-align:center;padding:6px;display:flex;align-items:center;justify-content:center}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:8px 0 20px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
-.tile span{font-size:2.6rem;line-height:1.15}
+.tile .emo{font-size:2.6rem;line-height:1.15}
 .tile b{font-size:.85rem;line-height:1.2}
 .tile small{font-size:.7rem;color:var(--sub)}
 .tile.new{opacity:.7}
@@ -123,6 +132,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 <div id="app"><div class="wrap"><p>正在打开……</p></div></div>
 <div id="show"></div>
 <div id="toast"></div>
+<script src="img/credits.js"></script>
 <script>
 {
 /* ============ 课程内容 ============
@@ -376,6 +386,8 @@ const WORDS = [
 ];
 const WORDER = ['fruit','veg','meat','pantry','home','cafe','mall'];  // 学新单词的顺序
 const WC = id => WORDS.find(w => w.id === id);
+const CR = window.PHOTO_CREDITS || {};   // 默认照片的出处（img/credits.js），没有照片的词显示 emoji
+let MYPIC = {};                           // 家人自己拍的照片：单词编号 → 图片地址
 const ORDER = ['basic','me','hello','shop','go'];   // 学新句子的顺序
 const GAP = [1,2,4,7,15,30,60,120];                // 记忆曲线：第 n 级之后隔几天复习
 const MAX_REVIEW = 30;                              // 每天复习上限，避免几天没学后积压太多
@@ -422,6 +434,46 @@ function rebuild() {
  BY = Object.fromEntries(ALL.map(x => [x.id, x]));
 }
 rebuild();
+
+/* ============ 图片：自己拍的 > 默认照片 > emoji ============ */
+function picHTML(x, cls) {
+ const src = MYPIC[x.id] || (CR[x.id] && 'img/w/' + x.id + '.jpg');
+ return src ? `<img class="ph ${cls||''}" src="${src}" alt="">` : `<span class="emo ${cls||''}">${x.pic}</span>`;
+}
+const idb = (() => {
+ let dbp;
+ const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('aule', 1); r.onupgradeneeded = () => r.result.createObjectStore('pics'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+ const tx = fn => open().then(db => new Promise((res, rej) => { const t = db.transaction('pics', 'readwrite'); fn(t.objectStore('pics')); t.oncomplete = res; t.onerror = () => rej(t.error); }));
+ return {
+  all: () => open().then(db => new Promise((res, rej) => { const out = {}, c = db.transaction('pics').objectStore('pics').openCursor(); c.onsuccess = () => { const k = c.result; if (k) { out[k.key] = k.value; k.continue(); } else res(out); }; c.onerror = () => rej(c.error); })),
+  put: (k, v) => tx(s => s.put(v, k)),
+  del: k => tx(s => s.delete(k)),
+ };
+})();
+// 拍的照片裁成正方形、缩到 480 像素再存，省空间
+function squareJpeg(file) {
+ return new Promise((res, rej) => {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const n = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 480;
+   c.getContext('2d').drawImage(im, (im.naturalWidth-n)/2, (im.naturalHeight-n)/2, n, n, 0, 0, 480, 480);
+   URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', 0.82); };
+  im.onerror = () => { URL.revokeObjectURL(u); rej(); };
+  im.src = u;
+ });
+}
+async function setPhoto(id, file) {
+ try {
+  const b = await squareJpeg(file); await idb.put(id, b);
+  if (MYPIC[id]) URL.revokeObjectURL(MYPIC[id]); MYPIC[id] = URL.createObjectURL(b);
+  toast('照片已换好'); refreshPics(id);
+ } catch (e) { toast('照片没存上，请再试一次'); }
+}
+async function resetPhoto(id) {
+ try { await idb.del(id); } catch (e) {}
+ if (MYPIC[id]) URL.revokeObjectURL(MYPIC[id]); delete MYPIC[id];
+ toast('已换回默认图片'); refreshPics(id);
+}
+function refreshPics(id) { const h = location.hash.slice(1); if (h.startsWith('words-')) words(h.slice(6)); show(id, true); }
 
 /* ============ 发音（手机自带朗读，优先澳洲口音） ============ */
 let voices = [];
@@ -620,7 +672,7 @@ function card() {
    markDay(); save();
   }
   body = x.kind === 'w' ? `<span class="tag">新单词</span> <span class="tag">${esc(WC(x.scene).place === WC(x.scene).name ? WC(x.scene).name : WC(x.scene).place + ' · ' + WC(x.scene).name)}</span>
-   <div class="wpic">${x.pic}</div><p class="en">${esc(x.en)}</p><p class="zh">${esc(x.zh)}</p>
+   <div class="wpic">${picHTML(x)}</div><p class="en">${esc(x.en)}</p><p class="zh">${esc(x.zh)}</p>
    ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
    ${playHTML()}${recHTML()}
    <button class="btn sunb" data-act="next">记住了，下一个</button>`
@@ -644,18 +696,18 @@ function card() {
   body = `<span class="tag">${c.again ? '再试一次' : '听一听'}</span>
    <p class="zh" style="margin-top:14px">听发音，点出对应的图：</p>
    ${playHTML()}
-   <div class="pics">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}" aria-label="${esc(BY[id].zh)}">${BY[id].pic}</button>`).join('')}</div>
+   <div class="pics">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}" aria-label="选项 ${i+1}">${picHTML(BY[id])}</button>`).join('')}</div>
    <div id="fb"></div>`;
   setTimeout(() => speak(x.tts), 350);
  } else if (c.t === 'word') {
   if (!c.opts) c.opts = makeOpts(x);
   body = `<span class="tag">认一认</span>
-   <div class="wpic">${x.pic}</div><p class="zh">这个英文是哪个？</p>
+   <div class="wpic">${picHTML(x)}</div><p class="zh">这个英文是哪个？</p>
    <div class="opts">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}">${esc(BY[id].en)}</button>`).join('')}</div>
    <div id="fb"></div>`;
  } else {
   body = `<span class="tag">试着说</span>
-   <div class="${x.kind==='w'?'wpic':'bigpic'}">${x.pic}</div><p class="zh" style="font-size:1.5rem;font-weight:700">${esc(x.zh)}</p>
+   ${x.kind==='w' ? `<div class="wpic">${picHTML(x)}</div>` : `<div class="bigpic">${x.pic}</div>`}<p class="zh" style="font-size:1.5rem;font-weight:700">${esc(x.zh)}</p>
    ${c.shown ? `<p class="en">${esc(x.en)}</p>${playHTML()}${recHTML()}
      <p class="sub">刚才你说对了吗？</p>
      <div class="two"><button class="btn pri" data-act="said" data-arg="1">说对了</button><button class="btn ghost" data-act="said" data-arg="0">还不太会</button></div>`
@@ -683,7 +735,7 @@ function choose(i) {
  const ok = c.opts[i] === x.id;
  document.querySelectorAll('.opt').forEach((b,j) => { b.disabled = true; if (c.opts[j] === x.id) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
  grade(c, x, ok);
- document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'no'}"><p class="r">${ok ? '对了！' : '没关系，记一下正确答案：'}</p>${x.kind==='w' ? `<p style="font-size:2.6rem;margin:0">${x.pic}</p>` : ''}<p class="en" style="font-size:1.4rem">${esc(x.en)}</p><p>${esc(x.zh)}</p>${x.note?`<p class="sub" style="font-size:.85rem">${esc(x.note)}</p>`:''}</div>
+ document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'no'}"><p class="r">${ok ? '对了！' : '没关系，记一下正确答案：'}</p>${x.kind==='w' ? `<div class="fbpic">${picHTML(x)}</div>` : ''}<p class="en" style="font-size:1.4rem">${esc(x.en)}</p><p>${esc(x.zh)}</p>${x.note?`<p class="sub" style="font-size:.85rem">${esc(x.note)}</p>`:''}</div>
   <button class="btn sunb" data-act="next">继续</button>`;
  speak(x.tts);
  document.getElementById('fb').scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -720,19 +772,20 @@ function words(wid) {
  app.innerHTML = `<main class="wrap">
   <div class="top"><button class="back" data-act="go" data-arg="home">返回</button></div>
   <h1>${w.pic} ${w.name}</h1>
-  <p class="sub">${w.place}里常见的东西。认识 ${got} / ${w.items.length} 个。点图片可以听发音、放大给店员看。</p>
+  <p class="sub">${w.place}里常见的东西。认识 ${got} / ${w.items.length} 个。点图片可以听发音、放大给店员看，也可以换成自己拍的照片。</p>
   <div style="margin:14px 0"><button class="btn pri" data-act="wcat" data-arg="${w.id}">${got ? (left ? `复习这一类，再学 ${Math.min(5,left)} 个新的` : '复习这一类') : '开始学这一类'}</button></div>
-  <div class="tiles">${w.items.map(r => `<button class="tile ${st.p[r[0]]?'':'new'}" data-act="show" data-arg="${esc(r[0])}"><span>${r[1]}</span><b>${esc(r[2])}</b><small>${esc(r[3])}</small></button>`).join('')}</div>
+  <div class="tiles">${w.items.map(r => `<button class="tile ${st.p[r[0]]?'':'new'}" data-act="show" data-arg="${esc(r[0])}">${picHTML(BY[r[0]])}<b>${esc(r[2])}</b><small>${esc(r[3])}</small></button>`).join('')}</div>
   <div class="foot"></div>
  </main>`;
 }
-function show(id) {
+function show(id, silent) {
  const x = BY[id]; if (!x) return; curText = x.tts;
  const el = document.getElementById('show');
- el.innerHTML = `${x.kind==='w' ? `<p class="wpic" style="font-size:7rem">${x.pic}</p>` : ''}<p class="huge">${esc(x.en)}</p><p class="zh sub">${esc(x.zh)}</p>
+ el.innerHTML = `${x.kind==='w' ? `<div class="wpic big">${picHTML(x)}</div>` : ''}<p class="huge">${esc(x.en)}</p><p class="zh sub">${esc(x.zh)}</p>
   <div class="two">${`<button class="btn pri" data-act="p">${IC.play}<span>播放</span></button><button class="btn ghost" data-act="ps">${IC.slow}<span>慢速</span></button>`}</div>
+  ${x.kind==='w' ? `<div class="two"><label class="btn ghost">拍照换图<input type="file" accept="image/*" data-photo="${esc(x.id)}" hidden></label>${MYPIC[x.id] ? `<button class="btn ghost" data-act="unphoto" data-arg="${esc(x.id)}">用回默认图</button>` : ''}</div>` : ''}
   <button class="btn ghost" data-act="hide">关闭</button>`;
- el.classList.add('on'); speak(x.tts);
+ el.classList.add('on'); el.scrollTop = 0; if (!silent) speak(x.tts);
 }
 
 /* ============ 情景对话 ============ */
@@ -788,12 +841,16 @@ function settings() {
   <div style="margin-top:10px">${st.custom.map(c => `<div class="cust"><div><b>${esc(c.en)}</b><br><span class="sub">${esc(c.zh)}</span></div><button data-act="delc" data-arg="${esc(c.id)}">删除</button></div>`).join('') || '<p class="sub">还没有添加。</p>'}</div>
 
   <h2>备份学习记录</h2>
-  <p class="sub">换手机时：在旧手机点“复制备份码”，发到新手机，粘贴到下面的框里，再点“恢复”。</p>
+  <p class="sub">换手机时：在旧手机点“复制备份码”，发到新手机，粘贴到下面的框里，再点“恢复”。自己拍的照片不在备份码里，换手机后需要重新拍。</p>
   <div class="two"><button class="btn ghost" data-act="export">复制备份码</button><button class="btn ghost" data-act="import">恢复</button></div>
   <textarea id="bk" placeholder="把备份码粘贴到这里"></textarea>
 
   <h2>学习方法</h2>
   <p class="sub">每天先复习，再学 ${st.perDay} 句新的话和 ${st.wordsPerDay} 个新单词。单词先练“听发音点图片”，再练“看图选英文”，最后练“看图说英文”。答对的句子，会隔 1、2、4、7、15、30 天……越来越久才再出现；答错的明天再练。每天复习最多 ${MAX_REVIEW} 句，几天没学也不会积压太多。“别人会这样说”的句子练听懂；“我可以这样说”的句子先练听懂，熟了以后练看中文说英文。</p>
+  <h2>图片出处</h2>
+  <p class="sub">单词的默认照片来自 Openverse 收录的免费授权图片（CC0、公有领域、CC BY、CC BY-SA），已裁剪缩小。没有合适照片的单词暂用 emoji。</p>
+  <details><summary class="sub">查看全部 ${Object.keys(CR).length} 张照片的作者和授权</summary>
+  <div class="credits">${ALL.filter(x => CR[x.id]).map(x => { const c = CR[x.id]; return `<p><b>${esc(x.en)}</b>：<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t || '照片')}</a>${c.a ? '，作者 ' + esc(c.a) : ''}，${c.lu ? `<a href="${esc(c.lu)}" target="_blank" rel="noopener">${esc(c.l)}</a>` : esc(c.l)}</p>`; }).join('')}</div></details>
   <div style="margin:24px 0 40px"><button class="btn ghost danger" data-act="reset">${resetArm ? '确定清空？再点一次' : '清空学习记录'}</button></div>
  </main>`;
  document.getElementById('voice').onchange = e => { st.voice = e.target.value; save(); speak("G'day! How are you going?"); };
@@ -831,6 +888,7 @@ const ACT = {
  cmp: () => compare(),
  say: a => { if (BY[a]) speak(BY[a].tts); },
  show: a => show(a),
+ unphoto: a => resetPhoto(a),
  hide: () => { speechSynthesis.cancel(); nat.pause(); document.getElementById('show').classList.remove('on'); },
  line: a => { const l = SC(dlg.sid).talk[+a]; if (l) speak(l[1]); },
  dshow: () => { dlg.shown = true; talk(); },
@@ -865,6 +923,9 @@ const ACT = {
   st = Object.assign(def(), keep); save(); resetArm = false; toast('学习记录已清空'); go('home');
  },
 };
+document.addEventListener('change', e => {
+ const i = e.target.closest('input[data-photo]'); if (i && i.files[0]) setPhoto(i.dataset.photo, i.files[0]);
+});
 document.addEventListener('click', e => {
  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
  const f = ACT[b.dataset.act]; if (f) f(b.dataset.arg, b);
@@ -873,6 +934,7 @@ document.addEventListener('click', e => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 navigator.storage?.persist?.().catch(() => {});
 route();
+idb.all().then(m => { const ks = Object.keys(m); for (const k of ks) MYPIC[k] = URL.createObjectURL(m[k]); if (ks.length) route(); }).catch(() => {});
 setTimeout(() => { if ((location.hash.slice(1)||'home') === 'home') home(); }, 800);  // 语音列表加载后刷新提示
 }
 </script>
