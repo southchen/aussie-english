@@ -107,6 +107,16 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .cust button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;flex:none}
 .danger{color:var(--no)}
 .center{text-align:center}
+.wpic,.pics .opt,.tile span{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.wpic{font-size:5.5rem;line-height:1.1;margin:14px 0 4px}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:18px 0}
+.pics .opt{font-size:3.6rem;min-height:120px;text-align:center;padding:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:8px 0 20px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
+.tile span{font-size:2.6rem;line-height:1.15}
+.tile b{font-size:.85rem;line-height:1.2}
+.tile small{font-size:.7rem;color:var(--sub)}
+.tile.new{opacity:.7}
 </style>
 </head>
 <body>
@@ -173,14 +183,10 @@ const SCENES = [
   ['m','See you later!','回头见！'],
  ]},
  {id:'shop', name:'超市购物', pic:'🛒', desc:'在 Woolworths、Coles、Aldi 找东西和结账。', items:[
-  ['s01','s','🛒','trolley','购物推车','澳洲叫 trolley，不叫 cart。'],
-  ['s02','s','🧺','basket','购物篮',''],
   ['s03','s','🥛','Where is the milk?','牛奶在哪里？','把 milk 换成别的东西，就能问任何商品。'],
   ['s04','s','🍚','Where can I find rice?','在哪里能找到大米？',''],
   ['s05','h','🔢',"It's in aisle five.",'在 5 号通道。','aisle 是货架之间的通道，s 不发音。'],
   ['s06','s','🥚','Do you have any eggs?','有鸡蛋吗？',''],
-  ['s07','s','🫑','capsicum','彩椒','澳洲叫 capsicum。'],
-  ['s08','s','🍈','rockmelon','哈密瓜／网纹瓜','澳洲叫 rockmelon。'],
   ['s09','s','⚖️','Half a kilo, please.','请给我半公斤。','在熟食柜台、肉柜台买东西时用。'],
   ['s10','s','🏷️','How much is this?','这个多少钱？',''],
   ['s11','s','🔖','Is this on special?','这个在打折吗？','澳洲超市的打折叫 special，常用黄色或红色价签。'],
@@ -240,9 +246,139 @@ const SCENES = [
  ]},
  {id:'me', name:'我的信息', pic:'🏠', desc:'名字、住址、电话等，由家人帮忙添加。', items:[], talk:null},
 ];
+/* ============ 图片单词（名词） ============
+   每一行：[编号, 图, 英文, 中文, 小提示]。同一个图只用一次，看图选词时才不会混淆 */
+const WORDS = [
+ {id:'fruit', name:'水果', pic:'🍎', place:'超市', items:[
+  ['f01','🍎','apple','苹果',''],
+  ['f02','🍌','banana','香蕉',''],
+  ['f03','🍊','orange','橙子','小个好剥皮的橘子叫 mandarin。'],
+  ['f04','🍇','grapes','葡萄',''],
+  ['f05','🍓','strawberry','草莓',''],
+  ['f06','🍉','watermelon','西瓜',''],
+  ['s08','🍈','rockmelon','哈密瓜／网纹瓜','澳洲叫 rockmelon，美国叫 cantaloupe。'],
+  ['f08','🍐','pear','梨',''],
+  ['f09','🍑','peach','桃子',''],
+  ['f10','🍒','cherries','樱桃','澳洲圣诞节前后是樱桃季。'],
+  ['f11','🥭','mango','芒果','澳洲夏天的芒果又多又便宜。'],
+  ['f12','🍍','pineapple','菠萝',''],
+  ['f13','🥝','kiwi fruit','猕猴桃',''],
+  ['f14','🍋','lemon','柠檬',''],
+  ['f15','🫐','blueberries','蓝莓',''],
+ ]},
+ {id:'veg', name:'蔬菜', pic:'🥦', place:'超市', items:[
+  ['v01','🥔','potato','土豆',''],
+  ['v02','🥕','carrot','胡萝卜',''],
+  ['v03','🧅','onion','洋葱',''],
+  ['v04','🧄','garlic','大蒜',''],
+  ['v05','🍅','tomato','西红柿','澳洲的读法和美国不一样，跟着录音读。'],
+  ['v06','🥒','cucumber','黄瓜','超市里的小黄瓜叫 Lebanese cucumber。'],
+  ['s07','🫑','capsicum','彩椒','澳洲叫 capsicum，美国叫 bell pepper。'],
+  ['v08','🥦','broccoli','西兰花',''],
+  ['v09','🥬','lettuce','生菜',''],
+  ['v10','🌽','corn','玉米',''],
+  ['v11','🍆','eggplant','茄子',''],
+  ['v12','🍄','mushroom','蘑菇',''],
+  ['v13','🌶️','chilli','辣椒','澳洲拼写是 chilli。'],
+  ['v14','🥑','avocado','牛油果',''],
+  ['v15','🍠','sweet potato','红薯',''],
+  ['v16','🎃','pumpkin','南瓜',''],
+  ['v17','🌿','coriander','香菜','澳洲叫 coriander，美国叫 cilantro。'],
+ ]},
+ {id:'meat', name:'肉蛋奶海鲜', pic:'🥩', place:'超市', items:[
+  ['m01','🥚','eggs','鸡蛋','买的时候说复数 eggs。'],
+  ['m02','🥛','milk','牛奶','全脂叫 full cream，低脂叫 skim 或 lite。'],
+  ['m03','🧀','cheese','奶酪',''],
+  ['m04','🧈','butter','黄油',''],
+  ['m05','🍗','chicken','鸡肉',''],
+  ['m06','🥩','beef','牛肉',''],
+  ['m07','🐖','pork','猪肉',''],
+  ['m08','🐑','lamb','羊肉','澳洲的羊肉很常见。'],
+  ['m09','🥓','bacon','培根',''],
+  ['m10','🌭','sausages','香肠','澳洲人烧烤常吃，口语叫 snags。'],
+  ['m11','🐟','fish','鱼',''],
+  ['m12','🦐','prawns','虾','澳洲叫 prawns，不叫 shrimp。'],
+  ['m13','🍨','ice cream','冰淇淋',''],
+ ]},
+ {id:'pantry', name:'主食零食', pic:'🍞', place:'超市', items:[
+  ['p01','🍞','bread','面包',''],
+  ['p02','🍚','rice','大米',''],
+  ['p03','🍜','noodles','面条',''],
+  ['p04','🍝','pasta','意大利面',''],
+  ['p05','🧂','salt','盐',''],
+  ['p06','🍯','honey','蜂蜜','澳洲蜂蜜很有名。'],
+  ['p07','🫒','olive oil','橄榄油',''],
+  ['p08','🥫','tin','罐头','澳洲常说 tin，比如 a tin of tomatoes。'],
+  ['p09','🧃','juice','果汁',''],
+  ['p10','🍪','biscuits','饼干','澳洲叫 biscuits，不叫 cookies。'],
+  ['p11','🥜','peanuts','花生',''],
+  ['p12','🍫','chocolate','巧克力',''],
+  ['p13','🥣','cereal','早餐麦片',''],
+ ]},
+ {id:'home', name:'日用品', pic:'🧻', place:'超市', items:[
+  ['s01','🛒','trolley','购物推车','澳洲叫 trolley，不叫 cart。'],
+  ['s02','🧺','basket','购物篮',''],
+  ['d03','🛍️','bag','袋子',''],
+  ['d04','🧻','toilet paper','卫生纸',''],
+  ['d05','🧼','soap','香皂',''],
+  ['d06','🧴','shampoo','洗发水',''],
+  ['d07','🪥','toothbrush','牙刷','牙膏是 toothpaste。'],
+  ['d08','🧽','sponge','海绵（洗碗用）',''],
+  ['d09','🔋','batteries','电池',''],
+  ['d10','💡','light bulb','灯泡',''],
+  ['d11','🗑️','bin','垃圾桶','悉尼多数区：红盖是一般垃圾，黄盖是可回收，绿盖是花园垃圾。'],
+  ['d12','🧹','broom','扫帚',''],
+ ]},
+ {id:'mall', name:'商场', pic:'🛍️', place:'商场', items:[
+  ['c01','👕','T-shirt','T 恤',''],
+  ['c02','👖','jeans','牛仔裤',''],
+  ['c03','🧥','jacket','外套',''],
+  ['c04','👗','dress','连衣裙',''],
+  ['c05','👟','runners','运动鞋','澳洲常叫 runners，也说 sneakers。'],
+  ['c06','🧦','socks','袜子',''],
+  ['c07','🧣','scarf','围巾',''],
+  ['c08','👜','handbag','手提包',''],
+  ['c09','🕶️','sunglasses','太阳镜','澳洲紫外线强，出门记得戴。'],
+  ['c10','⌚','watch','手表',''],
+  ['c11','🛗','lift','电梯','澳洲叫 lift，美国叫 elevator。'],
+  ['c12','🚻','toilets','洗手间','商场的指示牌也会写 Restrooms。'],
+  ['c13','🚪','exit','出口','找绿色的 EXIT 标志。'],
+  ['c14','🏧','ATM','取款机',''],
+  ['c15','💊','chemist','药房','也叫 pharmacy。'],
+  ['c16','🅿️','car park','停车场','澳洲叫 car park，美国叫 parking lot。'],
+  ['c17','🏷️','sale','打折','商场打折叫 sale，超市打折叫 special。'],
+  ['c18','🪞','fitting room','试衣间','想试穿说：Can I try this on?'],
+  ['c19','💲','price','价格',''],
+ ]},
+ {id:'cafe', name:'餐厅咖啡', pic:'☕', place:'餐厅', items:[
+  ['r01','📋','menu','菜单',''],
+  ['r02','🍴','knife and fork','刀叉',''],
+  ['r03','🥢','chopsticks','筷子',''],
+  ['r04','🥄','spoon','勺子',''],
+  ['r05','☕','flat white','奶咖（澳洲最常见的咖啡）','不加奶的黑咖啡叫 long black。'],
+  ['r06','🍵','tea','茶',''],
+  ['r07','🥤','soft drink','汽水','澳洲叫 soft drink。'],
+  ['r08','🚰','tap water','自来水（免费）','餐厅可以免费要 tap water。'],
+  ['r09','🍟','chips','薯条','澳洲的 chips 既指薯条，也指薯片。'],
+  ['r10','🍔','burger','汉堡',''],
+  ['r11','🍕','pizza','比萨',''],
+  ['r12','🥪','sandwich','三明治',''],
+  ['r13','🥗','salad','沙拉',''],
+  ['r14','🍲','soup','汤',''],
+  ['r15','🍳','breakfast','早餐','咖啡馆常有全天早餐 all-day breakfast。'],
+  ['r16','🥐','croissant','牛角包',''],
+  ['r17','🍰','cake','蛋糕',''],
+  ['r18','🍣','sushi','寿司',''],
+  ['r19','🧋','bubble tea','珍珠奶茶',''],
+  ['r20','🥡','takeaway','外卖／打包','打包带走说 takeaway。'],
+  ['r21','🧾','bill','账单','结账说：Can I have the bill, please?'],
+ ]},
+];
+const WORDER = ['fruit','veg','meat','pantry','home','cafe','mall'];  // 学新单词的顺序
+const WC = id => WORDS.find(w => w.id === id);
 const ORDER = ['basic','me','hello','shop','go'];   // 学新句子的顺序
 const GAP = [1,2,4,7,15,30,60,120];                // 记忆曲线：第 n 级之后隔几天复习
-const MAX_REVIEW = 20;                              // 每天复习上限，避免几天没学后积压太多
+const MAX_REVIEW = 30;                              // 每天复习上限，避免几天没学后积压太多
 const TEMPLATES = [
  ['My name is ','我叫……'],
  ['I live at ','我住在……（写完整地址）'],
@@ -254,7 +390,7 @@ const TEMPLATES = [
 
 /* ============ 存储 ============ */
 const KEY = 'aule.v1';
-const def = () => ({p:{}, days:[], perDay:5, rate:0.85, voice:'', custom:[], newDay:'', newN:0, tipOff:false});
+const def = () => ({p:{}, days:[], perDay:5, wordsPerDay:5, rate:0.85, voice:'', custom:[], newDay:'', newN:0, newW:0, tipOff:false});
 let st = def();
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.p) st = Object.assign(def(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -281,6 +417,7 @@ let ALL = [], BY = {};
 function rebuild() {
  SC('me').items = st.custom.map(c => [c.id, c.kind, '🏠', c.en, c.zh, '']);
  ALL = []; for (const sid of ORDER) for (const r of SC(sid).items) ALL.push({id:r[0], scene:sid, kind:r[1], pic:r[2], en:r[3], zh:r[4], note:r[5]||'', tts:r[6]||r[3]});
+ for (const wid of WORDER) for (const r of WC(wid).items) ALL.push({id:r[0], scene:wid, kind:'w', pic:r[1], en:r[2], zh:r[3], note:r[4]||'', tts:r[2]});
  BY = Object.fromEntries(ALL.map(x => [x.id, x]));
 }
 rebuild();
@@ -355,30 +492,45 @@ function markDay() { const t = td(); if (!st.days.includes(t)) { st.days.push(t)
 function counts() {
  const t = td();
  const due = ALL.filter(x => st.p[x.id] && st.p[x.id].due <= t).length;
- const left = Math.max(0, st.perDay - (st.newDay === t ? st.newN : 0));
- return {due: Math.min(MAX_REVIEW, due), fresh: Math.min(left, ALL.filter(x => !st.p[x.id]).length)};
+ const today = st.newDay === t;
+ const left = Math.max(0, st.perDay - (today ? st.newN : 0)), leftW = Math.max(0, st.wordsPerDay - (today ? st.newW||0 : 0));
+ return {due: Math.min(MAX_REVIEW, due),
+         fresh: Math.min(left, ALL.filter(x => x.kind !== 'w' && !st.p[x.id]).length),
+         freshW: Math.min(leftW, ALL.filter(x => x.kind === 'w' && !st.p[x.id]).length)};
 }
 // 先掌握“听懂/认得”（选择题），到第 3 级后，自己会说的句子改为“看中文说英文”
-const cardType = x => (x.kind === 'h' || st.p[x.id].box < 3) ? 'choice' : 'speak';
+// 单词：第 1 级听音选图 → 第 2 级看图选英文 → 第 3 级起看图说英文
+const cardType = x => x.kind === 'w' ? (st.p[x.id].box < 2 ? 'pick' : st.p[x.id].box < 3 ? 'word' : 'speak')
+                    : (x.kind === 'h' || st.p[x.id].box < 3) ? 'choice' : 'speak';
+const quizType = x => x.kind === 'w' ? 'pick' : 'choice';
 
 let ses = null;
-function buildSession(practice) {
- const t = td();
- if (practice) {
+const newCards = list => [...list.map(x => ({t:'learn', id:x.id})), ...shuffle(list).map(x => ({t:quizType(x), id:x.id, isNew:true}))];
+function buildSession(mode) {
+ const t = td(), S = (q, extra) => Object.assign({q, i:0, practice:false, st:{rev:0, fresh:0, freshW:0, ok:0, n:0}, lastScene:null}, extra);
+ if (mode === 'practice') {
   const pool = shuffle(ALL.filter(x => st.p[x.id])).slice(0, 8);
-  ses = {q: pool.map(x => ({t:'choice', id:x.id})), i:0, practice:true, st:{rev:0, fresh:0, ok:0, n:0}, lastScene:null};
+  ses = S(pool.map(x => ({t:quizType(x), id:x.id})), {practice:true});
   return;
  }
+ if (mode && mode.cat) {   // 单词分类页里的“学这一类”：先复习这一类学过的，再学 5 个新的
+  const all = ALL.filter(x => x.scene === mode.cat);
+  const old = shuffle(all.filter(x => st.p[x.id])).slice(0, 10), fresh = all.filter(x => !st.p[x.id]).slice(0, 5);
+  ses = S([...old.map(x => ({t:cardType(x), id:x.id})), ...newCards(fresh)]);
+  ses.st.rev = old.length; ses.st.freshW = fresh.length; ses.cat = mode.cat;
+  return;
+ }
+ const c = counts();
  const due = ALL.filter(x => st.p[x.id] && st.p[x.id].due <= t).sort((a,b) => st.p[a.id].due < st.p[b.id].due ? -1 : 1).slice(0, MAX_REVIEW);
- const fresh = ALL.filter(x => !st.p[x.id]).slice(0, counts().fresh);
- ses = {q: [...shuffle(due).map(x => ({t:cardType(x), id:x.id})),
-            ...fresh.map(x => ({t:'learn', id:x.id})),
-            ...shuffle(fresh).map(x => ({t:'choice', id:x.id, isNew:true}))],
-        i:0, practice:false, st:{rev:due.length, fresh:fresh.length, ok:0, n:0}, lastScene: fresh.length ? fresh[fresh.length-1].scene : (due[0]?.scene || null)};
+ const fresh = ALL.filter(x => x.kind !== 'w' && !st.p[x.id]).slice(0, c.fresh);
+ const freshW = ALL.filter(x => x.kind === 'w' && !st.p[x.id]).slice(0, c.freshW);
+ ses = S([...shuffle(due).map(x => ({t:cardType(x), id:x.id})), ...newCards(fresh), ...newCards(freshW)],
+         {lastScene: fresh.length ? fresh[fresh.length-1].scene : null});
+ ses.st.rev = due.length; ses.st.fresh = fresh.length; ses.st.freshW = freshW.length;
 }
 function grade(c, x, ok) {
  ses.st.n++; if (ok) ses.st.ok++;
- if (!ok && !c.again) ses.q.push({t:'choice', id:x.id, again:true});   // 答错的放到最后再练一次
+ if (!ok && !c.again) ses.q.push({t:quizType(x), id:x.id, again:true});   // 答错的放到最后再练一次
  if (ses.practice || c.again) return;
  const p = st.p[x.id];
  if (!c.isNew) {
@@ -396,12 +548,13 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 function home() {
  const h = new Date().getHours();
  const hi = h < 11 ? '早上好！' : h < 13 ? '中午好！' : h < 18 ? '下午好！' : '晚上好！';
- const c = counts(); const mins = Math.max(3, Math.round(c.due*0.4 + c.fresh*1.5));
+ const c = counts(); const mins = Math.max(3, Math.round(c.due*0.4 + c.fresh*1.5 + c.freshW));
  const t = td(); const wk = [...Array(7)].map((_,i) => addDays(t, i-6));
  const studied = wk.filter(d => st.days.includes(d)).length;
  const wd = ['日','一','二','三','四','五','六'];
- const plan = (c.due || c.fresh)
-  ? `<p class="plan">今天：复习 ${c.due} 句，新学 ${c.fresh} 句，大约 ${mins} 分钟</p><button class="btn sunb" data-act="start">开始今天的学习</button>`
+ const newTxt = [c.fresh && `${c.fresh} 句话`, c.freshW && `${c.freshW} 个单词`].filter(Boolean).join('和');
+ const plan = (c.due || c.fresh || c.freshW)
+  ? `<p class="plan">今天：复习 ${c.due} 个${newTxt ? '，新学 ' + newTxt : ''}，大约 ${mins} 分钟</p><button class="btn sunb" data-act="start">开始今天的学习</button>`
   : `<p class="plan">今天的任务都完成了，真棒！想多练可以再来一轮。</p><button class="btn sunb" data-act="practice" ${Object.keys(st.p).length?'':'disabled'}>再练一练</button>`;
  const noVoice = ('speechSynthesis' in window) && voices.length === 0;
  app.innerHTML = `
@@ -419,6 +572,14 @@ function home() {
    return `<button class="sc" data-act="go" data-arg="scene-${s.id}"><span class="pic">${s.pic}</span><b>${s.name}</b>
     <small>${n ? `学过 ${got} / ${n} 句` : '请家人帮忙添加'}</small><div class="meter"><i style="width:${n?Math.round(got/n*100):0}%"></i></div>
     ${done ? '<span class="badge">✓ 能应对了</span>' : ''}</button>`; }).join('')}</div>
+  <h2>看图认东西</h2>
+  <p class="sub">超市、商场、餐厅里常见的东西。点进去可以看图听发音，也可以专门学一类。</p>
+  <div class="scs">${WORDS.map(w => {
+   const n = w.items.length, got = w.items.filter(r => st.p[r[0]]).length;
+   const done = w.items.every(r => st.p[r[0]] && st.p[r[0]].box >= 4);
+   return `<button class="sc" data-act="go" data-arg="words-${w.id}"><span class="pic">${w.pic}</span><b>${w.name}</b>
+    <small>${w.place} · 认识 ${got} / ${n} 个</small><div class="meter"><i style="width:${Math.round(got/n*100)}%"></i></div>
+    ${done ? '<span class="badge">✓ 都认识了</span>' : ''}</button>`; }).join('')}</div>
   <div class="foot"><button class="btn ghost" data-act="go" data-arg="settings">设置 · 家人专区</button></div>
  </main>`;
 }
@@ -435,10 +596,16 @@ function card() {
  if (c.t === 'learn') {
   if (!st.p[x.id]) {
    st.p[x.id] = {box:1, due:addDays(td(),1), add:td()};
-   if (st.newDay !== td()) { st.newDay = td(); st.newN = 0; }
-   st.newN++; markDay(); save();
+   if (st.newDay !== td()) { st.newDay = td(); st.newN = 0; st.newW = 0; }
+   if (x.kind === 'w') st.newW = (st.newW||0) + 1; else st.newN++;
+   markDay(); save();
   }
-  body = `<span class="tag">新句子</span> ${tag}
+  body = x.kind === 'w' ? `<span class="tag">新单词</span> <span class="tag">${esc(WC(x.scene).place === WC(x.scene).name ? WC(x.scene).name : WC(x.scene).place + ' · ' + WC(x.scene).name)}</span>
+   <div class="wpic">${x.pic}</div><p class="en">${esc(x.en)}</p><p class="zh">${esc(x.zh)}</p>
+   ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+   ${playHTML()}${recHTML()}
+   <button class="btn sunb" data-act="next">记住了，下一个</button>`
+  : `<span class="tag">新句子</span> ${tag}
    <div class="bigpic">${x.pic}</div><p class="en">${esc(x.en)}</p><p class="zh">${esc(x.zh)}</p>
    ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
    ${playHTML()}
@@ -453,9 +620,23 @@ function card() {
    <div class="opts">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}">${esc(BY[id].zh)}</button>`).join('')}</div>
    <div id="fb"></div>`;
   setTimeout(() => speak(x.tts), 350);
+ } else if (c.t === 'pick') {
+  if (!c.opts) c.opts = makeOpts(x);
+  body = `<span class="tag">${c.again ? '再试一次' : '听一听'}</span>
+   <p class="zh" style="margin-top:14px">听发音，点出对应的图：</p>
+   ${playHTML()}
+   <div class="pics">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}" aria-label="${esc(BY[id].zh)}">${BY[id].pic}</button>`).join('')}</div>
+   <div id="fb"></div>`;
+  setTimeout(() => speak(x.tts), 350);
+ } else if (c.t === 'word') {
+  if (!c.opts) c.opts = makeOpts(x);
+  body = `<span class="tag">认一认</span>
+   <div class="wpic">${x.pic}</div><p class="zh">这个英文是哪个？</p>
+   <div class="opts">${c.opts.map((id,i) => `<button class="opt" data-act="choose" data-arg="${i}">${esc(BY[id].en)}</button>`).join('')}</div>
+   <div id="fb"></div>`;
  } else {
   body = `<span class="tag">试着说</span>
-   <div class="bigpic">${x.pic}</div><p class="zh" style="font-size:1.5rem;font-weight:700">${esc(x.zh)}</p>
+   <div class="${x.kind==='w'?'wpic':'bigpic'}">${x.pic}</div><p class="zh" style="font-size:1.5rem;font-weight:700">${esc(x.zh)}</p>
    ${c.shown ? `<p class="en">${esc(x.en)}</p>${playHTML()}${recHTML()}
      <p class="sub">刚才你说对了吗？</p>
      <div class="two"><button class="btn pri" data-act="said" data-arg="1">说对了</button><button class="btn ghost" data-act="said" data-arg="0">还不太会</button></div>`
@@ -466,6 +647,11 @@ function card() {
 }
 function makeOpts(x) {
  const out = [x];
+ if (x.kind === 'w') {
+  const pool = [...shuffle(ALL.filter(y => y.scene === x.scene && y.id !== x.id)), ...shuffle(ALL.filter(y => y.kind === 'w' && y.scene !== x.scene))];
+  for (const y of pool) { if (out.length >= 4) break; if (!out.some(o => o.pic === y.pic || o.en === y.en)) out.push(y); }
+  return shuffle(out).map(o => o.id);
+ }
  for (const y of [...shuffle(ALL.filter(y => y.scene === x.scene && y.id !== x.id)), ...shuffle(ALL.filter(y => y.scene !== x.scene))]) {
   if (out.length >= 4) break;
   if (!out.some(o => o.zh === y.zh)) out.push(y);
@@ -478,7 +664,7 @@ function choose(i) {
  const ok = c.opts[i] === x.id;
  document.querySelectorAll('.opt').forEach((b,j) => { b.disabled = true; if (c.opts[j] === x.id) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
  grade(c, x, ok);
- document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'no'}"><p class="r">${ok ? '对了！' : '没关系，记一下正确答案：'}</p><p class="en" style="font-size:1.4rem">${esc(x.en)}</p><p>${esc(x.zh)}</p>${x.note?`<p class="sub" style="font-size:.85rem">${esc(x.note)}</p>`:''}</div>
+ document.getElementById('fb').innerHTML = `<div class="fb ${ok?'ok':'no'}"><p class="r">${ok ? '对了！' : '没关系，记一下正确答案：'}</p>${x.kind==='w' ? `<p style="font-size:2.6rem;margin:0">${x.pic}</p>` : ''}<p class="en" style="font-size:1.4rem">${esc(x.en)}</p><p>${esc(x.zh)}</p>${x.note?`<p class="sub" style="font-size:.85rem">${esc(x.note)}</p>`:''}</div>
   <button class="btn sunb" data-act="next">继续</button>`;
  speak(x.tts);
  document.getElementById('fb').scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -488,10 +674,11 @@ function done() {
  markDay(); save();
  app.innerHTML = `<main class="wrap center" style="padding-top:48px">
   <div class="bigpic">🎉</div><h1>今天完成了！</h1>
-  <p class="zh">${ses.practice ? `练习了 ${s.n} 题，答对 ${s.ok} 题。` : `复习了 ${s.rev} 句，新学了 ${s.fresh} 句。`}</p>
-  <p class="sub">答错的句子明天会再出现，不用担心。</p>
+  <p class="zh">${ses.practice ? `练习了 ${s.n} 题，答对 ${s.ok} 题。` : `复习了 ${s.rev} 个${s.fresh ? `，新学了 ${s.fresh} 句话` : ''}${s.freshW ? `，新认识 ${s.freshW} 个单词` : ''}。`}</p>
+  <p class="sub">答错的明天会再出现，不用担心。</p>
   <div class="stack" style="margin-top:28px">
    ${sc && sc.talk ? `<button class="btn pri" data-act="go" data-arg="talk-${sc.id}">练习对话：${sc.name}</button>` : ''}
+   ${ses.cat ? `<button class="btn pri" data-act="go" data-arg="words-${ses.cat}">回到${WC(ses.cat).name}</button>` : ''}
    <button class="btn ghost" data-act="quit">回到首页</button></div></main>`;
 }
 
@@ -508,10 +695,22 @@ function scene(sid) {
   <div class="list">${s.items.map(r => `<div class="row ${st.p[r[0]]?'':'new'}"><button class="main" data-act="say" data-arg="${esc(r[0])}"><span class="p">${r[2]}</span><span><b>${esc(r[3])}</b><small>${esc(r[4])}${r[1]==='h'?'<em>别人说</em>':''}</small></span></button><button class="zoom" data-act="show" data-arg="${esc(r[0])}">放大</button></div>`).join('')}</div>
  </main>`;
 }
+function words(wid) {
+ const w = WC(wid); if (!w) return home();
+ const got = w.items.filter(r => st.p[r[0]]).length, left = w.items.length - got;
+ app.innerHTML = `<main class="wrap">
+  <div class="top"><button class="back" data-act="go" data-arg="home">返回</button></div>
+  <h1>${w.pic} ${w.name}</h1>
+  <p class="sub">${w.place}里常见的东西。认识 ${got} / ${w.items.length} 个。点图片可以听发音、放大给店员看。</p>
+  <div style="margin:14px 0"><button class="btn pri" data-act="wcat" data-arg="${w.id}">${got ? (left ? `复习这一类，再学 ${Math.min(5,left)} 个新的` : '复习这一类') : '开始学这一类'}</button></div>
+  <div class="tiles">${w.items.map(r => `<button class="tile ${st.p[r[0]]?'':'new'}" data-act="show" data-arg="${esc(r[0])}"><span>${r[1]}</span><b>${esc(r[2])}</b><small>${esc(r[3])}</small></button>`).join('')}</div>
+  <div class="foot"></div>
+ </main>`;
+}
 function show(id) {
  const x = BY[id]; if (!x) return; curText = x.tts;
  const el = document.getElementById('show');
- el.innerHTML = `<p class="huge">${esc(x.en)}</p><p class="zh sub">${esc(x.zh)}</p>
+ el.innerHTML = `${x.kind==='w' ? `<p class="wpic" style="font-size:7rem">${x.pic}</p>` : ''}<p class="huge">${esc(x.en)}</p><p class="zh sub">${esc(x.zh)}</p>
   <div class="two">${`<button class="btn pri" data-act="p">${IC.play}<span>播放</span></button><button class="btn ghost" data-act="ps">${IC.slow}<span>慢速</span></button>`}</div>
   <button class="btn ghost" data-act="hide">关闭</button>`;
  el.classList.add('on'); speak(x.tts);
@@ -551,6 +750,8 @@ function settings() {
   <h1>设置</h1>
   <label>每天学几句新的</label>
   <div class="seg">${[3,5,8].map(n => `<button class="${st.perDay===n?'on':''}" data-act="perday" data-arg="${n}">${n} 句</button>`).join('')}</div>
+  <label>每天学几个新单词</label>
+  <div class="seg">${[0,3,5,8].map(n => `<button class="${st.wordsPerDay===n?'on':''}" data-act="wday" data-arg="${n}">${n ? n + ' 个' : '不学'}</button>`).join('')}</div>
   <label>说话速度</label>
   <div class="seg">${[[0.95,'正常'],[0.85,'稍慢'],[0.75,'慢']].map(([r,l]) => `<button class="${st.rate===r?'on':''}" data-act="rate" data-arg="${r}">${l}</button>`).join('')}</div>
   <label for="voice">发音声音</label>
@@ -573,7 +774,7 @@ function settings() {
   <textarea id="bk" placeholder="把备份码粘贴到这里"></textarea>
 
   <h2>学习方法</h2>
-  <p class="sub">每天先复习，再学 ${st.perDay} 句新的。答对的句子，会隔 1、2、4、7、15、30 天……越来越久才再出现；答错的明天再练。每天复习最多 ${MAX_REVIEW} 句，几天没学也不会积压太多。“别人会这样说”的句子练听懂；“我可以这样说”的句子先练听懂，熟了以后练看中文说英文。</p>
+  <p class="sub">每天先复习，再学 ${st.perDay} 句新的话和 ${st.wordsPerDay} 个新单词。单词先练“听发音点图片”，再练“看图选英文”，最后练“看图说英文”。答对的句子，会隔 1、2、4、7、15、30 天……越来越久才再出现；答错的明天再练。每天复习最多 ${MAX_REVIEW} 句，几天没学也不会积压太多。“别人会这样说”的句子练听懂；“我可以这样说”的句子先练听懂，熟了以后练看中文说英文。</p>
   <div style="margin:24px 0 40px"><button class="btn ghost danger" data-act="reset">${resetArm ? '确定清空？再点一次' : '清空学习记录'}</button></div>
  </main>`;
  document.getElementById('voice').onchange = e => { st.voice = e.target.value; save(); speak("G'day! How are you going?"); };
@@ -585,6 +786,7 @@ function route() {
  const h = location.hash.slice(1) || 'home';
  if (h === 'learn') ses ? card() : home();
  else if (h.startsWith('scene-')) scene(h.slice(6));
+ else if (h.startsWith('words-')) words(h.slice(6));
  else if (h.startsWith('talk-') && SC(h.slice(5))?.talk) { dlg = {sid:h.slice(5), i:0, shown:false}; talk(); }
  else if (h === 'settings') { resetArm = false; settings(); }
  else home();
@@ -596,8 +798,10 @@ addEventListener('hashchange', route);
 const ACT = {
  go: a => go(a),
  start: () => { buildSession(false); go('learn'); },
- practice: () => { buildSession(true); go('learn'); },
- quit: () => { ses = null; go('home'); },
+ practice: () => { buildSession('practice'); go('learn'); },
+ wcat: a => { buildSession({cat:a}); go('learn'); },
+ wday: a => { st.wordsPerDay = +a; save(); settings(); },
+ quit: () => { const cat = ses?.cat; ses = null; go(cat ? 'words-' + cat : 'home'); },
  next: () => { clearRec(); ses.i++; card(); scrollTo(0,0); },
  choose: a => choose(+a),
  reveal: () => { ses.q[ses.i].shown = true; card(); },
@@ -638,7 +842,7 @@ const ACT = {
  },
  reset: () => {
   if (!resetArm) { resetArm = true; settings(); return; }
-  const keep = {custom:st.custom, voice:st.voice, rate:st.rate, perDay:st.perDay, tipOff:st.tipOff};
+  const keep = {custom:st.custom, voice:st.voice, rate:st.rate, perDay:st.perDay, wordsPerDay:st.wordsPerDay, tipOff:st.tipOff};
   st = Object.assign(def(), keep); save(); resetArm = false; toast('学习记录已清空'); go('home');
  },
 };
