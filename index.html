@@ -394,6 +394,7 @@ const def = () => ({p:{}, days:[], perDay:5, wordsPerDay:5, rate:0.85, voice:'',
 let st = def();
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.p) st = Object.assign(def(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+if (!st.av) { st.voice = ''; st.av = 1; save(); }   // 升级到 Natasha 录音后，默认改用录音
 
 /* ============ 小工具 ============ */
 const pad = n => String(n).padStart(2,'0');
@@ -432,7 +433,25 @@ function pickVoice() {
  return voices.find(v => norm(v.lang) === 'en-au') || voices.find(v => norm(v.lang) === 'en-gb') || voices[0];
 }
 let curText = '';
+/* Natasha 录音：audio/<文本的 FNV-1a 哈希>.mp3，由 tools/gen_audio.py 生成；没有录音的（自己添加的句子）用手机朗读 */
+const fnv = t => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h.toString(16).padStart(8,'0'); };
+let AUD = null;
+fetch('audio/list.json').then(r => r.json()).then(a => { AUD = new Set(a); }).catch(() => {});
+const nat = new Audio();
 function speak(text, slow) {
+ if ('speechSynthesis' in window) speechSynthesis.cancel();
+ nat.pause(); nat.onerror = null;
+ const h = fnv(text);
+ if (!st.voice && (!AUD || AUD.has(h))) {
+  nat.src = 'audio/' + h + '.mp3';
+  nat.preservesPitch = true; nat.playbackRate = slow ? 0.7 : st.rate;
+  nat.onerror = () => { nat.onerror = null; tts(text, slow); };
+  nat.play().catch(e => { if (e.name !== 'AbortError' && nat.onerror) { nat.onerror = null; tts(text, slow); } });
+  return;
+ }
+ tts(text, slow);
+}
+function tts(text, slow) {
  if (!('speechSynthesis' in window)) { toast('这个浏览器不能朗读，请用 Chrome 打开'); return; }
  speechSynthesis.cancel();
  setTimeout(() => {
@@ -459,7 +478,7 @@ async function toggleRec() {
  let s;
  try { s = await navigator.mediaDevices.getUserMedia({audio:true}); }
  catch (e) { toast('没有麦克风权限：请在浏览器设置里允许本网站使用麦克风'); return; }
- speechSynthesis.cancel(); au.pause();
+ speechSynthesis.cancel(); au.pause(); nat.pause();
  const chunks = []; quiet = false;
  mr = new MediaRecorder(s);
  mr.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -475,7 +494,7 @@ async function toggleRec() {
 }
 function compare() {
  if (!myURL) return;
- speechSynthesis.cancel(); au.src = myURL;
+ speechSynthesis.cancel(); nat.pause(); au.src = myURL;
  au.onended = () => setTimeout(() => speak(curText), 400);
  au.play().catch(() => {});
 }
@@ -484,7 +503,7 @@ function clearRec() {
  au.pause(); au.onended = null;
  if (myURL) { URL.revokeObjectURL(myURL); myURL = null; }
 }
-function stopAll() { clearRec(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function stopAll() { clearRec(); nat.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 const playHTML = () => `<div class="two"><button class="btn pri" data-act="p">${IC.play}<span>听</span></button><button class="btn ghost" data-act="ps">${IC.slow}<span>慢速听</span></button></div>`;
 
 /* ============ 记忆曲线 ============ */
@@ -556,7 +575,7 @@ function home() {
  const plan = (c.due || c.fresh || c.freshW)
   ? `<p class="plan">今天：复习 ${c.due} 个${newTxt ? '，新学 ' + newTxt : ''}，大约 ${mins} 分钟</p><button class="btn sunb" data-act="start">开始今天的学习</button>`
   : `<p class="plan">今天的任务都完成了，真棒！想多练可以再来一轮。</p><button class="btn sunb" data-act="practice" ${Object.keys(st.p).length?'':'disabled'}>再练一练</button>`;
- const noVoice = ('speechSynthesis' in window) && voices.length === 0;
+ const noVoice = st.voice && ('speechSynthesis' in window) && voices.length === 0;
  app.innerHTML = `
  <header class="hero"><div class="wrap"><p class="hi">${hi}</p><h1>澳洲生活英语</h1>${plan}</div></header>
  <main class="wrap">
@@ -755,8 +774,8 @@ function settings() {
   <label>说话速度</label>
   <div class="seg">${[[0.95,'正常'],[0.85,'稍慢'],[0.75,'慢']].map(([r,l]) => `<button class="${st.rate===r?'on':''}" data-act="rate" data-arg="${r}">${l}</button>`).join('')}</div>
   <label for="voice">发音声音</label>
-  <select id="voice"><option value="">自动（优先澳洲口音）</option>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${st.voice===v.voiceURI?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select>
-  ${voices.length ? '' : '<p class="sub">没有找到英语语音。请在手机 设置 → 文字转语音 里安装 Google 语音的英语（澳大利亚）。</p>'}
+  <select id="voice"><option value="">Natasha 澳洲女声（推荐）</option>${voices.map(v => `<option value="${esc(v.voiceURI)}" ${st.voice===v.voiceURI?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select>
+  <p class="sub">其他选项是手机自带的朗读声音。自己添加的句子没有 Natasha 录音，会用手机朗读。</p>
   <div style="margin-top:12px"><button class="btn ghost" data-act="test">${IC.play}<span>试听</span></button></div>
 
   <h2>家人专区：添加“我的信息”</h2>
@@ -812,7 +831,7 @@ const ACT = {
  cmp: () => compare(),
  say: a => { if (BY[a]) speak(BY[a].tts); },
  show: a => show(a),
- hide: () => { speechSynthesis.cancel(); document.getElementById('show').classList.remove('on'); },
+ hide: () => { speechSynthesis.cancel(); nat.pause(); document.getElementById('show').classList.remove('on'); },
  line: a => { const l = SC(dlg.sid).talk[+a]; if (l) speak(l[1]); },
  dshow: () => { dlg.shown = true; talk(); },
  dnext: () => { clearRec(); dlg.i++; dlg.shown = false; talk(); },
