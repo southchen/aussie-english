@@ -278,6 +278,10 @@ const WORDS = [
   ['f16','🖤','blackberries','黑莓',''],
   ['f17','❤️','raspberries','树莓／覆盆子',''],
   ['f18','🔴','nectarine','油桃','皮光滑的桃子叫 nectarine，有毛的才叫 peach。'],
+  ['f19','🩷','lychees','荔枝','澳洲夏天有本地荔枝。'],
+  ['f20','🍋‍🟩','lime','青柠',''],
+  ['f21','🟠','apricot','杏',''],
+  ['f22','🍏','green apple','青苹果','最常见的青苹果品种叫 Granny Smith。'],
  ]},
  {id:'veg', name:'蔬菜', pic:'🥦', place:'超市', items:[
   ['v01','🥔','potato','土豆',''],
@@ -296,8 +300,27 @@ const WORDS = [
   ['v14','🥑','avocado','牛油果',''],
   ['v15','🍠','sweet potato','红薯',''],
   ['v16','🎃','pumpkin','南瓜',''],
-  ['v17','🌿','coriander','香菜','澳洲叫 coriander，美国叫 cilantro。'],
   ['v18','🍃','baby spinach','嫩菠菜','超市袋装的嫩菠菜洗好了，可以直接吃。'],
+  ['v19','🟢','zucchini','西葫芦','澳洲叫 zucchini，英国叫 courgette。'],
+  ['v20','🌳','broccolini','西兰花苗','Coles 标签上也写 baby broccoli。'],
+  ['v21','🟣','beetroot','甜菜根','澳洲汉堡里常夹一片 beetroot。'],
+  ['v22','⭕','cherry tomatoes','小番茄／圣女果',''],
+  ['v23','🟩','kale','羽衣甘蓝',''],
+  ['v24','🥘','stir-fry mix','炒菜用的切好的杂菜','袋装切好的菜，回家直接下锅炒。'],
+ ]},
+ {id:'herb', name:'香草调料', pic:'🌿', place:'超市', items:[
+  ['v17','🌿','coriander','香菜','澳洲叫 coriander，美国叫 cilantro。'],
+  ['h01','🌱','parsley','欧芹（洋香菜）','平叶的叫 continental parsley，卷叶的叫 curly parsley。'],
+  ['h02','🪴','basil','罗勒（九层塔）',''],
+  ['h03','🍀','mint','薄荷',''],
+  ['h04','🌾','thyme','百里香','th 不发音，读作 time。'],
+  ['h05','🌲','rosemary','迷迭香','澳洲人烤羊肉常用。'],
+  ['h06','🍂','sage','鼠尾草',''],
+  ['h07','☘️','oregano','牛至',''],
+  ['h08','🎋','dill','莳萝（刁草）',''],
+  ['h09','🎍','chives','细香葱','中国的韭菜叫 garlic chives。'],
+  ['h10','🌴','lemongrass','香茅',''],
+  ['h11','🫚','ginger paste','姜蓉（管装）','新鲜的姜就叫 ginger。'],
  ]},
  {id:'meat', name:'肉蛋奶海鲜', pic:'🥩', place:'超市', items:[
   ['m01','🥚','eggs','鸡蛋','买的时候说复数 eggs。'],
@@ -313,6 +336,7 @@ const WORDS = [
   ['m11','🐟','fish','鱼',''],
   ['m12','🦐','prawns','虾','澳洲叫 prawns，不叫 shrimp。'],
   ['m13','🍨','ice cream','冰淇淋',''],
+  ['m14','🫙','yoghurt','酸奶','澳洲拼写是 yoghurt。'],
  ]},
  {id:'pantry', name:'主食零食', pic:'🍞', place:'超市', items:[
   ['p01','🍞','bread','面包',''],
@@ -328,6 +352,10 @@ const WORDS = [
   ['p11','🥜','peanuts','花生',''],
   ['p12','🍫','chocolate','巧克力',''],
   ['p13','🥣','cereal','早餐麦片',''],
+  ['p14','🍄‍🟫','dried shiitake','干香菇',''],
+  ['p15','🟤','sultanas','葡萄干','澳洲常说 sultanas，也说 raisins。'],
+  ['p16','🌰','almonds','杏仁（巴旦木）',''],
+  ['p17','🫛','pistachios','开心果',''],
  ]},
  {id:'home', name:'日用品', pic:'🧻', place:'超市', items:[
   ['s01','🛒','trolley','购物推车','澳洲叫 trolley，不叫 cart。'],
@@ -388,7 +416,7 @@ const WORDS = [
   ['r21','🧾','bill','账单','结账说：Can I have the bill, please?'],
  ]},
 ];
-const WORDER = ['fruit','veg','meat','pantry','home','cafe','mall'];  // 学新单词的顺序
+const WORDER = ['fruit','veg','herb','meat','pantry','home','cafe','mall'];  // 学新单词的顺序
 const WC = id => WORDS.find(w => w.id === id);
 const CR = window.PHOTO_CREDITS || {};   // 默认照片的出处（img/credits.js），没有照片的词显示 emoji
 let MYPIC = {};                           // 家人自己拍的照片：单词编号 → 图片地址
