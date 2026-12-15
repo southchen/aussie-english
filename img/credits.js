@@ -204,18 +204,25 @@ window.PHOTO_CREDITS = {
 "u": "https://www.coles.com.au/"
 },
 "f06": {
-"t": "watermelon slices",
-"a": "waferboard",
-"l": "CC BY 2.0",
-"lu": "https://creativecommons.org/licenses/by/2.0/",
-"u": "https://www.flickr.com/photos/60944931@N00/5966455913"
+"t": "Watermelon",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"f08": {
+"t": "Packham Pears",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
 },
 "f09": {
-"t": "Vibrant ripe peaches clustered together",
+"t": "Yellow Peaches",
 "a": "",
-"l": "CC0 1.0",
-"lu": "https://creativecommons.org/publicdomain/zero/1.0/",
-"u": "https://www.rawpixel.com/image/5969599/nectarines"
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
 },
 "f10": {
 "t": "Cherries",
@@ -308,6 +315,27 @@ window.PHOTO_CREDITS = {
 "lu": "",
 "u": "https://www.coles.com.au/"
 },
+"f23": {
+"t": "Plums",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"f24": {
+"t": "Red Currants",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"f25": {
+"t": "Donut Peaches",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
 "h01": {
 "t": "Continental Parsley",
 "a": "",
@@ -380,6 +408,34 @@ window.PHOTO_CREDITS = {
 },
 "h11": {
 "t": "Ginger Paste",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"h12": {
+"t": "Curry Leaves",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"h13": {
+"t": "Mixed Herbs",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"h14": {
+"t": "Lime Leaves",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"h15": {
+"t": "Thai Basil",
 "a": "",
 "l": "Coles 商品图片",
 "lu": "",
@@ -595,6 +651,20 @@ window.PHOTO_CREDITS = {
 "lu": "",
 "u": "https://www.coles.com.au/"
 },
+"p18": {
+"t": "Pasta Salad",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"p19": {
+"t": "Dried Porcini Mushrooms",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
 "r01": {
 "t": "Sushi Lunch Menu - Shira Nui",
 "a": "avlxyz",
@@ -757,11 +827,11 @@ window.PHOTO_CREDITS = {
 "u": "https://www.flickr.com/photos/42806032@N07/8738504519"
 },
 "s07": {
-"t": "Orange bell peppers (Capsicum annuum",
+"t": "Red Capsicum",
 "a": "",
-"l": "CC0 1.0",
-"lu": "https://creativecommons.org/publicdomain/zero/1.0/",
-"u": "https://www.rawpixel.com/image/3340914/free-photo-image-bell-pepper-cc0-citrus-fruit"
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
 },
 "v01": {
 "t": "White Potatoes 2kg",
@@ -771,7 +841,7 @@ window.PHOTO_CREDITS = {
 "u": "https://www.coles.com.au/"
 },
 "v02": {
-"t": "Baby Carrots 500g",
+"t": "Carrots 1kg",
 "a": "",
 "l": "Coles 商品图片",
 "lu": "",
@@ -806,11 +876,11 @@ window.PHOTO_CREDITS = {
 "u": "https://www.coles.com.au/"
 },
 "v08": {
-"t": "BROCCOLI",
-"a": "whologwhy",
-"l": "CC BY 2.0",
-"lu": "https://creativecommons.org/licenses/by/2.0/",
-"u": "https://www.flickr.com/photos/60417477@N00/5941767410"
+"t": "Broccoli",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
 },
 "v09": {
 "t": "Iceberg Lettuce",
@@ -834,11 +904,11 @@ window.PHOTO_CREDITS = {
 "u": "https://www.flickr.com/photos/41000732@N04/40604346550"
 },
 "v12": {
-"t": "Mushrooms",
-"a": "Tweek",
-"l": "CC BY-SA 2.0",
-"lu": "https://creativecommons.org/licenses/by-sa/2.0/",
-"u": "https://www.flickr.com/photos/97644879@N00/291082"
+"t": "White Sliced Mushrooms",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
 },
 "v13": {
 "t": "Red Cayenne Chillies",
@@ -862,11 +932,11 @@ window.PHOTO_CREDITS = {
 "u": "https://www.coles.com.au/"
 },
 "v16": {
-"t": "20171027-AMS-LSC-0046",
-"a": "USDAgov",
-"l": "公有领域",
-"lu": "https://creativecommons.org/publicdomain/mark/1.0/",
-"u": "https://www.flickr.com/photos/41284017@N08/37358628084"
+"t": "Butternut Pumpkin",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
 },
 "v17": {
 "t": "Coriander",
@@ -919,6 +989,48 @@ window.PHOTO_CREDITS = {
 },
 "v24": {
 "t": "Classic Veggie Mix Stir Fry",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"v25": {
+"t": "Baby Rocket",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"v26": {
+"t": "4 Leaf Salad",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"v27": {
+"t": "Baby Gem Lettuce",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"v28": {
+"t": "Celery Sticks",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"v29": {
+"t": "Continental Cucumber",
+"a": "",
+"l": "Coles 商品图片",
+"lu": "",
+"u": "https://www.coles.com.au/"
+},
+"v30": {
+"t": "Watercress",
 "a": "",
 "l": "Coles 商品图片",
 "lu": "",
