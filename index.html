@@ -157,12 +157,40 @@ const SCENES = [
   ['b15','h','😊','No worries.','没关系／不客气。','澳洲人最常说的话之一。你说谢谢或对不起时，对方常这样回答。'],
   ['b16','h','🤔','Pardon?','你说什么？（没听清）','对方没听清你的话，慢一点再说一遍就好。'],
  ], talk:[
+  {name:'在柜台要翻译', set:'你在政府部门或诊所的柜台，工作人员和你说话。', lines:[
   ['t','Hi, what can I do for you today?','你好，今天有什么可以帮你？'],
   ['m',"Sorry, I don't understand. Slowly, please.",'对不起，我听不懂。请说慢一点。'],
   ['t','What can I do for you?','有什么可以帮你？'],
   ['m','I speak a little English. I need a Mandarin interpreter, please.','我会说一点英语。我需要普通话翻译。'],
   ['t','No worries. One moment, please.','没问题，请稍等。'],
   ['m','Thank you very much.','非常感谢。'],
+  ]},
+  {name:'找洗手间', set:'你在商场里，想找洗手间，问旁边的店员。', lines:[
+  ['m','Excuse me. Where is the toilet?','打扰一下，洗手间在哪里？'],
+  ['t',"It's next to the lifts, over there.",'在电梯旁边，就在那边。'],
+  ['m','Can you say that again, please?','请再说一遍好吗？'],
+  ['t','Next to the lifts. Just over there.','电梯旁边，就在那边。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ['t','No worries.','不客气。'],
+  ]},
+  {name:'问东西怎么说', set:'你指着一样东西，想知道它的英文叫什么。', lines:[
+  ['m','Excuse me. How do you say this in English?','打扰一下，这个用英语怎么说？'],
+  ['t',"That's a zucchini.",'这是西葫芦。'],
+  ['m','Pardon? Slowly, please.','什么？请说慢一点。'],
+  ['t','Zuc-chi-ni.','西-葫-芦。'],
+  ['m','Can you write it down, please?','能帮我写下来吗？'],
+  ['t','Sure, here you go.','好的，给你。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ['t','No worries.','不客气。'],
+  ]},
+  {name:'打 000 叫救护车', set:'有人突然晕倒了，你打 000。接线员会问要警察、消防还是救护车。', lines:[
+  ['t','Emergency. Police, fire or ambulance?','这里是急救中心。要警察、消防还是救护车？'],
+  ['m','Ambulance, please.','请派救护车。'],
+  ['t',"What's the address of the emergency?",'出事的地址是哪里？'],
+  ['m',"Sorry, I don't understand. I need a Mandarin interpreter, please.",'对不起，我听不懂。我需要普通话翻译。'],
+  ['t',"Okay. Stay on the line. I'll get an interpreter.",'好的，别挂电话，我帮你找翻译。'],
+  ['m','Thank you.','谢谢。'],
+  ]},
  ]},
  {id:'hello', name:'打招呼', pic:'👋', desc:'和邻居、店员、路人寒暄。', items:[
   ['h01','s','👋','Hello!','你好！',''],
@@ -181,6 +209,7 @@ const SCENES = [
   ['h14','s','🌷','Have a nice day!','祝你今天愉快！',''],
   ['h15','s','👋','See you later!','回头见！','也可以说 Bye!'],
  ], talk:[
+  {name:'和邻居聊天', set:'你在家门口遇到邻居。', lines:[
   ['t',"G'day! How are you going?",'你好！最近好吗？'],
   ['m',"I'm good, thanks. And you?",'我很好，谢谢。你呢？'],
   ['t',"Not bad, thanks. Lovely day, isn't it?",'还不错，谢谢。今天天气真好，是吧？'],
@@ -191,6 +220,34 @@ const SCENES = [
   ['m','Nice to meet you. Have a nice day!','很高兴认识你。祝你今天愉快！'],
   ['t','You too. See you!','你也是，再见！'],
   ['m','See you later!','回头见！'],
+  ]},
+  {name:'公园里散步', set:'早上在公园散步，遇到一位遛狗的人。', lines:[
+  ['t','Morning!','早！'],
+  ['m',"Good morning. Lovely day, isn't it?",'早上好。今天天气真好，是吧？'],
+  ['t','Beautiful. Not too hot today.','真好，今天不太热。'],
+  ['m','Yes. Your dog is lovely.','是啊。你的狗真可爱。'],
+  ['t','Thanks! Enjoy your walk.','谢谢！散步愉快。'],
+  ['m','Thank you. Have a nice day!','谢谢。祝你今天愉快！'],
+  ['t','You too!','你也是！'],
+  ]},
+  {name:'认识新朋友', set:'你第一次去社区的英语班或活动中心，有人来和你打招呼。', lines:[
+  ['t',"Hi! Are you new here?",'你好！你是新来的吗？'],
+  ['m',"Yes. Nice to meet you.",'是的。很高兴认识你。'],
+  ['t','Nice to meet you too. Where are you from?','我也很高兴认识你。你是哪里人？'],
+  ['m',"I'm from China. I'm learning English.",'我来自中国。我在学英语。'],
+  ['t','Good on you! Your English is good.','真棒！你的英语很好。'],
+  ['m','Thank you. I speak a little English.','谢谢。我会说一点英语。'],
+  ['t','See you next week!','下周见！'],
+  ['m','See you later!','回头见！'],
+  ]},
+  {name:'和店员寒暄', set:'你在常去的小店买东西，店员和你打招呼。', lines:[
+  ['t',"G'day! How are you going?",'你好！最近好吗？'],
+  ['m',"Good, thanks. And you?",'挺好的，谢谢。你呢？'],
+  ['t','Yeah, good, thanks.','嗯，挺好的，谢谢。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ['t','Have a good one!','祝你愉快！'],
+  ['m','You too!','你也是！'],
+  ]},
  ]},
  {id:'shop', name:'超市购物', pic:'🛒', desc:'在 Woolworths、Coles、Aldi 找东西和结账。', items:[
   ['s03','s','🥛','Where is the milk?','牛奶在哪里？','把 milk 换成别的东西，就能问任何商品。'],
@@ -212,6 +269,7 @@ const SCENES = [
   ['s21','h','➕','Anything else?','还要别的吗？',"不要了就说 That's all, thanks."],
   ['s22','s','✅',"That's all, thanks.",'就这些，谢谢。',''],
  ], talk:[
+  {name:'结账', set:'你在超市收银台结账。', lines:[
   ['t','Hi, how are you going?','你好，最近好吗？'],
   ['m',"I'm good, thanks. And you?",'我很好，谢谢。你呢？'],
   ['t','Good, thanks. Have you got an Everyday Rewards card?','挺好的，谢谢。你有会员卡吗？'],
@@ -224,6 +282,40 @@ const SCENES = [
   ['m','Yes, please.','好的，谢谢。'],
   ['t','Have a good one!','祝你愉快！'],
   ['m','You too!','你也是！'],
+  ]},
+  {name:'找东西、问打折', set:'你找不到牛奶，问正在理货的店员。', lines:[
+  ['m','Excuse me, where is the milk?','请问牛奶在哪里？'],
+  ['t',"It's in aisle five, at the back.",'在 5 号通道，最里面。'],
+  ['m','Aisle five? Thank you.','5 号通道？谢谢。'],
+  ['t','No worries.','不客气。'],
+  ['m','Is this on special?','这个在打折吗？'],
+  ['t',"Yes, it's half price this week.",'是的，这周半价。'],
+  ['m','Do you have any eggs?','有鸡蛋吗？'],
+  ['t',"Yes, they're in aisle three.",'有，在 3 号通道。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ]},
+  {name:'熟食和海鲜柜台', set:'你在熟食或海鲜柜台，店员问你要什么。', lines:[
+  ['t','Hi, who is next?','你好，下一位是谁？'],
+  ['m','Me, please.','是我。'],
+  ['t','What can I get you?','你要点什么？'],
+  ['m','How much is this?','这个多少钱？'],
+  ['t',"It's thirty-nine dollars a kilo.",'39 块一公斤。'],
+  ['m','Half a kilo, please.','请给我半公斤。'],
+  ['t','Anything else?','还要别的吗？'],
+  ['m',"That's all, thanks.",'就这些，谢谢。'],
+  ['t','Here you go.','给你。'],
+  ]},
+  {name:'退货', set:'你买的东西坏了，拿着收据去服务台退。', lines:[
+  ['m',"Excuse me. I'd like to return this.",'打扰一下，我想退这个。'],
+  ['t','Sure. Have you got the receipt?','好的。你有收据吗？'],
+  ['m','Yes, here you go.','有，给你。'],
+  ['t',"What's wrong with it?",'它有什么问题？'],
+  ['m',"It's broken.",'它坏了。'],
+  ['t','No worries. Would you like a refund?','没问题。你要退款吗？'],
+  ['m','Yes, please.','好的，谢谢。'],
+  ['t',"All done. It'll go back on your card.",'好了，钱会退回你的卡里。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ]},
  ]},
  {id:'go', name:'问路坐车', pic:'🚉', desc:'在悉尼问路、坐火车和公交。', items:[
   ['g01','s','🚉','Excuse me, where is the train station?','请问火车站在哪里？',''],
@@ -247,12 +339,43 @@ const SCENES = [
   ['g19','s','😟',"I'm lost.",'我迷路了。',''],
   ['g20','s','📍','Can you show me on the map?','能在地图上指给我看吗？','把手机地图给对方看。'],
  ], talk:[
+  {name:'问火车站', set:'你在街上，问路人火车站怎么走。', lines:[
   ['m','Excuse me, where is the train station?','请问火车站在哪里？'],
   ['t',"Go straight ahead, then turn left. It's on your left.",'一直往前走，然后左转。就在你左边。'],
   ['m','Is it far?','远吗？'],
   ['t',"No, it's about five minutes' walk.",'不远，走路大约五分钟。'],
   ['m','Thank you very much.','非常感谢。'],
   ['t','No worries.','不客气。'],
+  ]},
+  {name:'找站台', set:'你在火车站，问工作人员去 Parramatta 在几号站台。', lines:[
+  ['m','Excuse me. Which platform for Parramatta?','请问去 Parramatta 在几号站台？'],
+  ['t','Platform two.','2 号站台。'],
+  ['m','Can you say that again, slowly, please?','能慢一点再说一遍吗？'],
+  ['t','Platform two. Down the stairs, on your right.','2 号站台。下楼梯，在你右边。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ['t',"No worries. Don't forget to tap off.",'不客气。别忘了下车刷卡。'],
+  ]},
+  {name:'坐公交去市中心', set:'公交车来了，你上车前问司机。', lines:[
+  ['m','Hello. Does this bus go to the city?','你好，这辆车去市中心吗？'],
+  ['t','Yep. Just tap on there.','去的。在那里刷卡。'],
+  ['m',"I'm going to Town Hall. Can you tell me when to get off?",'我去 Town Hall。到站时能告诉我吗？'],
+  ['t',"No worries. I'll let you know.",'没问题，到了我告诉你。'],
+  ['t',"This is Town Hall. Don't forget to tap off.",'Town Hall 到了。别忘了下车刷卡。'],
+  ['m','Thank you very much!','非常感谢！'],
+  ['t','Have a good one!','祝你愉快！'],
+  ]},
+  {name:'迷路了', set:'你在市中心找不到路，问路人。', lines:[
+  ['m',"Excuse me. Sorry, I'm lost.",'打扰一下，对不起，我迷路了。'],
+  ['t','Where are you going?','你要去哪里？'],
+  ['m','How do I get to Town Hall?','去 Town Hall 怎么走？'],
+  ['t',"Cross at the lights, then turn right. It's just around the corner.",'在红绿灯那里过马路，然后右转，就在拐角那边。'],
+  ['m','Can you show me on the map?','能在地图上指给我看吗？'],
+  ['t',"Sure. We're here. Town Hall is here.",'好的。我们在这里，Town Hall 在这里。'],
+  ['m','Is it far?','远吗？'],
+  ['t',"No, about five minutes' walk.",'不远，走路大约五分钟。'],
+  ['m','Thank you very much.','非常感谢。'],
+  ['t','No worries.','不客气。'],
+  ]},
  ]},
  {id:'me', name:'我的信息', pic:'🏠', desc:'名字、住址、电话等，由家人帮忙添加。', items:[], talk:null},
 ];
@@ -449,7 +572,7 @@ const TEMPLATES = [
 
 /* ============ 存储 ============ */
 const KEY = 'aule.v1';
-const def = () => ({p:{}, days:[], perDay:5, wordsPerDay:5, rate:0.85, voice:'', custom:[], newDay:'', newN:0, newW:0, tipOff:false});
+const def = () => ({p:{}, days:[], perDay:5, wordsPerDay:5, rate:0.85, voice:'', custom:[], newDay:'', newN:0, newW:0, tipOff:false, talkDone:{}});
 let st = def();
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.p) st = Object.assign(def(), s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -795,7 +918,7 @@ function done() {
   <p class="zh">${ses.practice ? `练习了 ${s.n} 题，答对 ${s.ok} 题。` : `复习了 ${s.rev} 个${s.fresh ? `，新学了 ${s.fresh} 句话` : ''}${s.freshW ? `，新认识 ${s.freshW} 个单词` : ''}。`}</p>
   <p class="sub">答错的明天会再出现，不用担心。</p>
   <div class="stack" style="margin-top:28px">
-   ${sc && sc.talk ? `<button class="btn pri" data-act="go" data-arg="talk-${sc.id}">练习对话：${sc.name}</button>` : ''}
+   ${sc && sc.talk ? `<button class="btn pri" data-act="go" data-arg="talk-${sc.id}-${nextTalk(sc)}">练习对话：${esc(sc.talk[nextTalk(sc)].name)}</button>` : ''}
    ${ses.cat ? `<button class="btn pri" data-act="go" data-arg="words-${ses.cat}">回到${WC(ses.cat).name}</button>` : ''}
    <button class="btn ghost" data-act="quit">回到首页</button></div></main>`;
 }
@@ -808,7 +931,7 @@ function scene(sid) {
   <div class="top"><button class="back" data-act="go" data-arg="home">返回</button></div>
   <h1>${s.pic} ${s.name}</h1><p class="sub">${s.desc}</p>
   ${s.items.length ? `<p class="sub">学过 ${got} / ${s.items.length} 句。点句子可以听，点“放大”可以给别人看。出门前在这里过一遍就好。</p>` : ''}
-  ${s.talk ? `<div class="stack" style="margin:16px 0"><button class="btn pri" data-act="go" data-arg="talk-${s.id}">情景对话练习</button></div>` : ''}
+  ${s.talk ? `<h2>情景对话练习</h2><p class="sub">手机扮演对方，你扮演自己。练过的会打勾。</p><div class="stack" style="margin:8px 0 16px">${s.talk.map((d,n) => `<button class="btn ${st.talkDone[s.id+'-'+n]?'ghost':'pri'}" data-act="go" data-arg="talk-${s.id}-${n}">${st.talkDone[s.id+'-'+n]?'✓ ':''}${n+1}. ${esc(d.name)}</button>`).join('')}</div><h2>常用句</h2>` : ''}
   ${!s.items.length ? `<div class="tip">这里放妈妈自己的名字、住址、电话、医生名字等。请家人在“设置 · 家人专区”里添加。</div><button class="btn ghost" data-act="go" data-arg="settings">去添加</button>` : ''}
   <div class="list">${s.items.map(r => `<div class="row ${st.p[r[0]]?'':'new'}"><button class="main" data-act="say" data-arg="${esc(r[0])}"><span class="p">${r[2]}</span><span><b>${esc(r[3])}</b><small>${esc(r[4])}${r[1]==='h'?'<em>别人说</em>':''}</small></span></button><button class="zoom" data-act="show" data-arg="${esc(r[0])}">放大</button></div>`).join('')}</div>
  </main>`;
@@ -837,19 +960,22 @@ function show(id, silent) {
 
 /* ============ 情景对话 ============ */
 let dlg = null;
+const nextTalk = s => { const n = s.talk.findIndex((d,i) => !st.talkDone[s.id+'-'+i]); return n < 0 ? 0 : n; };
 function talk() {
- const s = SC(dlg.sid), L = s.talk;
+ const s = SC(dlg.sid), D = s.talk[dlg.n], L = D.lines, more = s.talk[dlg.n+1];
  const bub = (l,i,cur) => {
   const me = l[0] === 'm', hidden = cur && me && !dlg.shown;
   return `<button class="bub ${me?'me':'them'} ${cur?'cur':''}" data-act="line" data-arg="${i}" ${hidden?'disabled':''}><span class="who">${me?'你':'对方'}</span>${hidden ? `<b>你说：${esc(l[2])}</b><small>先试着用英语说出来</small>` : `<b>${esc(l[1])}</b><small>${esc(l[2])}</small>`}</button>`;
  };
  const end = dlg.i >= L.length, cur = L[dlg.i];
  let ctl = '';
- if (end) ctl = `<p class="zh center">对话完成！</p><div class="two"><button class="btn pri" data-act="again">再来一次</button><button class="btn ghost" data-act="go" data-arg="scene-${s.id}">返回</button></div>`;
+ if (end) { if (!st.talkDone[s.id+'-'+dlg.n]) { st.talkDone[s.id+'-'+dlg.n] = 1; markDay(); save(); }
+  ctl = `<p class="zh center">对话完成！</p>${more ? `<div class="stack" style="margin-bottom:12px"><button class="btn pri" data-act="go" data-arg="talk-${s.id}-${dlg.n+1}">下一段：${esc(more.name)}</button></div>` : ''}<div class="two"><button class="btn ${more?'ghost':'pri'}" data-act="again">再来一次</button><button class="btn ghost" data-act="go" data-arg="scene-${s.id}">返回</button></div>`; }
  else if (cur[0] === 'm' && !dlg.shown) ctl = `<button class="btn sunb" data-act="dshow">看英文</button>`;
  else ctl = `${cur[0]==='m' ? recHTML() : ''}<div class="two"><button class="btn ghost" data-act="p">${IC.play}<span>再听</span></button><button class="btn sunb" data-act="dnext">下一句</button></div>`;
  app.innerHTML = `<main class="wrap">
-  <div class="top"><button class="back" data-act="go" data-arg="scene-${s.id}">返回</button><span class="n">情景对话 · ${s.name}</span></div>
+  <div class="top"><button class="back" data-act="go" data-arg="scene-${s.id}">返回</button><span class="n">情景对话 · ${s.name} ${dlg.n+1}/${s.talk.length}</span></div>
+  <h1>${esc(D.name)}</h1><p class="zh">${esc(D.set)}</p>
   <p class="sub">手机扮演对方，你扮演自己。轮到你时，先自己说，再看英文。</p>
   ${L.slice(0, Math.min(dlg.i+1, L.length)).map((l,i) => bub(l, i, i === dlg.i)).join('')}
   <div style="margin-top:14px">${ctl}</div><div class="foot"></div></main>`;
@@ -910,7 +1036,7 @@ function route() {
  if (h === 'learn') ses ? card() : home();
  else if (h.startsWith('scene-')) scene(h.slice(6));
  else if (h.startsWith('words-')) words(h.slice(6));
- else if (h.startsWith('talk-') && SC(h.slice(5))?.talk) { dlg = {sid:h.slice(5), i:0, shown:false}; talk(); }
+ else if (h.startsWith('talk-') && SC(h.split('-')[1])?.talk?.[+h.split('-')[2] || 0]) { dlg = {sid:h.split('-')[1], n:+h.split('-')[2] || 0, i:0, shown:false}; talk(); }
  else if (h === 'settings') { resetArm = false; settings(); }
  else home();
  scrollTo(0,0);
@@ -937,7 +1063,7 @@ const ACT = {
  show: a => show(a),
  unphoto: a => resetPhoto(a),
  hide: () => { speechSynthesis.cancel(); nat.pause(); document.getElementById('show').classList.remove('on'); },
- line: a => { const l = SC(dlg.sid).talk[+a]; if (l) speak(l[1]); },
+ line: a => { const l = SC(dlg.sid).talk[dlg.n].lines[+a]; if (l) speak(l[1]); },
  dshow: () => { dlg.shown = true; talk(); },
  dnext: () => { clearRec(); dlg.i++; dlg.shown = false; talk(); },
  again: () => { dlg.i = 0; dlg.shown = false; talk(); scrollTo(0,0); },
