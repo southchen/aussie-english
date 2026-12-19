@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""为 index.html 里所有句子和单词生成 Natasha（en-AU）发音 MP3。
+"""为 index.html 里所有句子、情景对话和单词生成 Natasha（en-AU）发音 MP3。
 
 用法（需要 node 和 edge-tts：pip install edge-tts）：
     python3 tools/gen_audio.py
@@ -25,6 +25,7 @@ const a = src.indexOf('const SCENES'), b = src.indexOf('const WC');
 const {SCENES, WORDS} = new Function(src.slice(a, b) + '; return {SCENES, WORDS};')();
 const out = [];
 for (const s of SCENES) for (const r of s.items) out.push(r[6] || r[3]);
+for (const s of SCENES) for (const l of (s.talk || [])) out.push(l[1]);
 for (const w of WORDS) for (const r of w.items) out.push(r[2]);
 console.log(JSON.stringify(out));
 """
